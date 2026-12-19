@@ -237,6 +237,12 @@ select:focus,input:focus{border-color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .links a{font-weight:700;font-size:14px}
 .missing{color:var(--mut);font-weight:400;font-style:normal}
+.gpick{background:var(--soft);padding:10px 12px;margin:10px 0 4px;border-inline-start:4px solid var(--red)}
+.gpick .lbl{display:block;margin-bottom:6px}
+.gpick .opts{display:flex;flex-wrap:wrap;gap:6px}
+.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
+.gpick input{accent-color:var(--red);margin:0}
+.gpick label:has(input:checked){border-color:var(--ink)}
 </style>
 <section class="view" id="v-courses" aria-labelledby="h-courses">
   <div class="wrap">
@@ -442,13 +448,16 @@ function renderCourses(){
     const done = ss.filter(s => s.to <= now).length, next = ss.find(s => s.to > now), g = groupOf(c.name);
     const periods = [...new Set(ss.map(s => s.period))], lec = (g && g.lecturer) || c.lecturer;
     const links = [...(Number(c.lemida) ? [{label: 'הקורס בלמדה', url: `${LEMIDA}/course/view.php?id=${Number(c.lemida)}`}] : []), ...(c.links || []), ...(g && g.zoom ? [{label: 'זום של הקבוצה', url: g.zoom}] : [])];
-    const ex = EXAMS.filter(e => e.course === c.name);
+    const ex = EXAMS.filter(e => e.course === c.name && (!e.group || !myGroups[c.name] || myGroups[c.name] === e.group));
+    const hasG = !!(c.groups && c.groups.length);
+    const pick = hasG ? `<div class="gpick" role="radiogroup" aria-label="הקבוצה שלי ב${esc(c.name)}"><span class="lbl">באיזו קבוצה אתם?</span><div class="opts">${c.groups.map(x => `<label><input type="radio" name="gp-${esc(c.name)}" data-course="${esc(c.name)}" value="${esc(x.id)}" ${myGroups[c.name] === x.id ? 'checked' : ''}>${esc(x.lecturer ? x.lecturer.name : x.name)}</label>`).join('')}</div></div>` : '';
     return `<article class="card ${next ? '' : 'over'}">
       <h3>${esc(c.name)}</h3>
       <div class="meta">${periods.map(p => `<span class="tag">${esc(p)}</span>`).join('')}${c.note ? `<span class="tag red">${esc(c.note)}</span>` : ''}${!next ? '<span class="tag fill">הסתיים</span>' : ''}</div>
+      ${pick}
       <div class="lbl">${done} מתוך ${ss.length} מפגשים</div><div class="bar"><i style="width:${Math.round(done / ss.length * 100)}%"></i></div>
       <dl class="facts">
-        <dt>מרצה</dt><dd>${lec ? esc(lec.name) : '<em class="missing">טרם הוזן</em>'}</dd>
+        <dt>מרצה</dt><dd>${lec ? esc(lec.name) : hasG ? `${c.groups.filter(x => x.lecturer).map(x => esc(x.lecturer.name)).join(' / ')} <em class="missing">(בחרו קבוצה)</em>` : '<em class="missing">טרם הוזן</em>'}</dd>
         ${lec && lec.email ? `<dt>מייל</dt><dd><a href="mailto:${esc(lec.email)}">${esc(lec.email)}</a></dd>` : ''}
         ${(c.staff || []).length ? `<dt>סגל</dt><dd>${c.staff.map(p => `${esc(p.name)} <span class="lbl">(${esc(p.role || '')})</span>`).join(', ')}</dd>` : ''}
         ${c.grading ? `<dt>ציון</dt><dd>${esc(c.grading)}</dd>` : ''}
@@ -464,7 +473,7 @@ function renderCourses(){
   }).join('');
 }
 document.addEventListener('change', e => {
-  const sel = e.target.closest('select[data-course]'); if (!sel) return;
+  const sel = e.target.closest('select[data-course], input[data-course]'); if (!sel) return;
   myGroups[sel.dataset.course] = sel.value; store.set('nz-groups', myGroups); renderEverything();
 });
 
@@ -474,10 +483,11 @@ function renderExams(){
   const list = EXAMS.filter(e => !e.group || !myGroups[e.course] || myGroups[e.course] === e.group).sort((a,b) => (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   if (!list.length) { $('examList').innerHTML = `<div class="empty"><b>עדיין לא הוזנו מבחנים ומטלות.</b><br>ברגע שמועדי הבחינות, הבחנים ותאריכי ההגשה יפורסמו (בסילבוסים, בלמידה או מהמזכירות), הם יופיעו כאן לפי סדר התאריכים, עם סימון למה שקרוב.</div>`; return; }
   const in7 = key(new Date(Date.now() + 7 * 864e5));
+  const t0 = pd(tk), until = d => { const n = Math.round((pd(d) - t0) / 864e5); return n < 0 ? 'עבר' : n === 0 ? 'היום' : n === 1 ? 'מחר' : `בעוד <span class="num">${n}</span> ימים`; };
   $('examList').innerHTML = list.map(e => `<div class="ex ${e.date < tk ? 'past' : e.date <= in7 ? 'urgent' : ''}">
     <div class="date"><b class="num">${short(e.date)}</b><span class="lbl">${dayName(e.date)}</span></div>
     <div><div class="c">${esc(e.course)}</div><div>${esc(e.title || '')}${e.time ? ` · <span class="num">${esc(e.time)}</span>` : ''}${e.place ? ` · ${esc(e.place)}` : ''}</div>${e.note ? `<div class="lbl">${esc(e.note)}</div>` : ''}</div>
-    <div class="left"><span class="tag ${e.type === 'מבחן' ? 'fill' : 'red'}">${esc(e.type)}</span></div></div>`).join('');
+    <div class="left"><span class="tag ${e.type === 'מבחן' ? 'fill' : 'red'}">${esc(e.type)}</span><div class="lbl" style="margin-top:6px">${until(e.date)}</div></div></div>`).join('');
 }
 
 // --- contacts ---
