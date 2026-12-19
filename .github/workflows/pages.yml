@@ -24,6 +24,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # מוסיף לקבצי הנתונים מספר גרסה, כדי שדפדפנים לא יציגו נתונים ישנים מהזיכרון
+      - name: Cache-bust data files
+        run: sed -i -E "s#src=\"data/([a-z]+)\.js\"#src=\"data/\1.js?v=${GITHUB_SHA::7}\"#g" site/index.html && grep -n 'data/.*\.js?v=' site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
