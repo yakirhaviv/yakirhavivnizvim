@@ -281,6 +281,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .file a{font-weight:700;overflow-wrap:anywhere}
 .file .lbl{white-space:nowrap}
+.file .fdesc{display:block;font-size:13px;color:var(--muted,inherit);opacity:.8;margin-top:2px}
 </style>
 <section class="view" id="v-summaries" aria-labelledby="h-summaries">
   <div class="wrap">
@@ -592,7 +593,7 @@ function renderSummaries(){
   const by = {}; all.forEach(f => (by[f.course || 'כללי'] ||= []).push(f));
   const order = [...COURSES.map(x => x.name), 'כללי', ...Object.keys(by)].filter((n, i, a) => by[n] && a.indexOf(n) === i);
   $('sumList').innerHTML = order.map(n => `<section class="sgroup"><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` · <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
-    ${by[n].map(f => { const t = fileType(f); return `<div class="file"><span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(t.base)}</a>${t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}</span><span class="lbl num">${full(isoKey(f.date))}</span></div>`; }).join('')}</section>`).join('')
+    ${by[n].map(f => { const t = fileType(f), dm = t.base.match(/^(\d{4}-\d{2}-\d{2})[\s_–-]+(.+)$/), title = dm ? dm[2] : t.base; return `<div class="file"><span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(title)}</a>${t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}${f.desc ? `<span class="fdesc">${esc(f.desc)}</span>` : ''}</span><span class="lbl num">${dm ? 'שיעור ' : ''}${full(dm ? dm[1] : isoKey(f.date))}</span></div>`; }).join('')}</section>`).join('')
     || `<div class="empty">${files().length ? 'אין קבצים שמתאימים לסינון.' : feedState === 'loading' ? 'טוען…' : '<b>עדיין אין סיכומים.</b><br>יש לכם סיכום מהוואטסאפ? לחצו על "העלאת סיכום" ושמרו אותו בתיקייה של הקורס.'}</div>`;
 }
 function fillCourseSelects(){

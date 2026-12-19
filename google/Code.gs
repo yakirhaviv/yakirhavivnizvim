@@ -89,7 +89,7 @@ function readSummaries_() {
     const files = folder.getFiles();
     while (files.hasNext() && out.length < 400) {
       const f = files.next();
-      out.push({ course: course, name: f.getName(), url: f.getUrl(), date: f.getLastUpdated().toISOString(), type: f.getMimeType() });
+      out.push({ course: course, name: f.getName(), url: f.getUrl(), date: f.getLastUpdated().toISOString(), type: f.getMimeType(), desc: (f.getDescription() || '').slice(0, 300) });
     }
   };
   add(root, '');
