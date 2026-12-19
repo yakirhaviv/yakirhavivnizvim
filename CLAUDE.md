@@ -16,6 +16,15 @@
   `python3 scripts/parse_schedule.py` (Python 3.9, ספרייה סטנדרטית בלבד).
 - `site/data/courses.js` נערך ידנית: `COURSES`, `ASSESSMENTS`, `CONTACTS`, `LINKS`. שם קורס (`name`) חייב להיות זהה לשם בלוח הזמנים.
 - מקור לוח הזמנים: https://mzb.biu.ac.il/node/5754
+- `site/data/config.js`: הגדרות (`SITE_CONFIG.feedUrl`, `summariesFolder`).
+
+## עדכונים מהמייל וסיכומים (Google)
+- `google/Code.gs` הוא Apps Script שרץ בחשבון של מנהל האתר. הוא מחזיר JSONP (`?callback=`) עם `updates` (רק מיילים עם התווית `אתר-התואר`) ו-`summaries` (קבצים מתיקיית Drive, תת-תיקייה לכל קורס בשם זהה לשם הקורס). הוראות התקנה ב-`google/README.md`.
+- האתר טוען את המידע דרך תגית `<script>` (ולא `fetch`) כדי שיעבוד גם מ-`file://`. עותק אחרון נשמר ב-`localStorage` (`nz-feed`).
+- פרטיות: באתר מוצגים רק שם השולח, הנושא ותחילת ההודעה. כתובות מייל ומספרי טלפון מוסתרים. לא להרחיב את הסינון מעבר לתווית.
+
+## אחסון
+- GitHub Pages דרך `.github/workflows/pages.yml`, שמפרסם את `site/` בכל push ל-main. הקישור לא מפורסם, ויש `noindex`.
 
 ## בדיקה
 - פותחים את `site/index.html` בדפדפן. בודקים ברוחב טלפון ובמחשב, ובמצב בהיר וכהה.

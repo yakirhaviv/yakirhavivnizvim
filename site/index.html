@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>ניצבים כ"ה - לוח התואר</title>
 <meta name="claude:search" content="אתר לא רשמי לסטודנטים בתוכנית ניצבים בבר-אילן, שנה א' תשפ&quot;ז. מציג את השיעור הבא עם ספירה לאחור, לוח שבועי, לוח מפגשים מלא עם סינון לפי קורס, כרטיסי קורסים, מבחנים ומטלות ופרטי קשר. עיצוב לוח זמנים נקי בשחור, לבן ואדום, מימין לשמאל ומותאם לטלפון.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +35,8 @@ nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
 nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
 nav a:hover{color:var(--ink)}
+.badge{margin-inline-start:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:10px}
+.badge[hidden]{display:none}
 </style>
 <header>
   <div class="wrap">
@@ -46,10 +49,12 @@ nav a:hover{color:var(--ink)}
 </header>
 <nav aria-label="ניווט ראשי"><div class="wrap" id="nav">
   <a href="#next">הבא בתור</a>
+  <a href="#updates">עדכונים<span class="badge num" id="newBadge" hidden></span></a>
   <a href="#week">השבוע</a>
   <a href="#schedule">לוח מלא</a>
   <a href="#courses">קורסים</a>
   <a href="#exams">מבחנים ומטלות</a>
+  <a href="#summaries">סיכומים</a>
   <a href="#contacts">מרצים וקשר</a>
 </div></nav>
 
@@ -109,11 +114,40 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
         <ul class="day-list" id="sideList"></ul>
       </div>
     </div>
+    <div class="home-upd" id="homeUpd"></div>
     <div class="soon">
       <div><h3>מבחנים ומטלות קרובים</h3><ul id="soonExams"></ul></div>
       <div><h3>חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
       <div><h3>קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
     </div>
+  </div>
+</section>
+
+<!-- ===== עדכונים ===== -->
+<style>
+.home-upd{margin-top:36px}
+.home-upd:empty{display:none}
+.home-upd .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:4px solid var(--red);padding-top:10px}
+.home-upd .hd a{font-weight:700;color:var(--red-ink);font-size:15px}
+.upd{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.upd{grid-template-columns:minmax(0,1fr);gap:4px}}
+.upd .dd b{display:block;font-size:20px;font-weight:900;line-height:1.1}
+.upd .s{font-size:18px;font-weight:800;line-height:1.3}
+.upd .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:14px;color:var(--mut)}
+.upd .body{white-space:pre-line;overflow-wrap:anywhere;margin-top:8px;font-size:15px}
+.upd summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--red-ink);font-size:15px}
+.upd.new .s::before{content:"חדש";font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:1px 7px;margin-inline-end:8px;vertical-align:3px}
+.feedstate{font-size:14px;color:var(--mut);margin:-8px 0 12px}
+</style>
+<section class="view" id="v-updates" aria-labelledby="h-updates">
+  <div class="wrap">
+    <h2 id="h-updates">עדכונים מהמזכירות והמרצים</h2>
+    <p class="feedstate" id="updState"></p>
+    <div class="filters">
+      <label>קורס<select id="uCourse"><option value="">כל העדכונים</option></select></label>
+      <label>חיפוש<input type="search" id="uSearch" placeholder="מילה מהנושא או מהתוכן"></label>
+    </div>
+    <div id="updList"></div>
   </div>
 </section>
 
@@ -228,6 +262,35 @@ select:focus,input:focus{border-color:var(--ink)}
   </div>
 </section>
 
+<!-- ===== סיכומים ===== -->
+<style>
+.sumbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sgroup{border-top:4px solid var(--ink);padding-top:10px;margin-bottom:26px}
+.sgroup header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sgroup header h3{margin:0}
+.sgroup header a{font-size:14px;font-weight:700;color:var(--red-ink)}
+.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.file a{font-weight:700;overflow-wrap:anywhere}
+.file .lbl{white-space:nowrap}
+</style>
+<section class="view" id="v-summaries" aria-labelledby="h-summaries">
+  <div class="wrap">
+    <h2 id="h-summaries">סיכומים וחומרים</h2>
+    <p class="feedstate" id="sumState"></p>
+    <div class="sumbar">
+      <div class="filters" style="margin:0">
+        <label>קורס<select id="sCourse"><option value="">כל הקורסים</option></select></label>
+        <label>חיפוש<input type="search" id="sSearch" placeholder="שם קובץ"></label>
+      </div>
+      <a class="btn red" id="upBtn" target="_blank" rel="noopener" hidden>העלאת סיכום ↗</a>
+    </div>
+    <div id="sumList"></div>
+  </div>
+</section>
+
 <!-- ===== מרצים וקשר ===== -->
 <style>
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
@@ -259,6 +322,7 @@ footer{border-top:10px solid var(--ink);padding:18px 0 40px;color:var(--mut);fon
 
 <script src="data/schedule.js"></script>
 <script src="data/courses.js"></script>
+<script src="data/config.js"></script>
 <script>
 {
 const S = window.SCHEDULE || {sessions:[],holidays:[]};
@@ -366,7 +430,9 @@ function renderAll(){
 addEventListener('claude:export', e => e.detail.setRows('#allList', exportRows));
 
 // --- courses ---
-const person = (l, role) => l ? `<b>${esc(l.name)}</b>${role ? `<div class="r">${esc(role)}</div>` : ''}${l.email ? `<p><a href="mailto:${esc(l.email)}">${esc(l.email)}</a> <button class="copy" data-copy="${esc(l.email)}">העתקה</button></p>` : ''}${l.phone ? `<p class="num" style="text-align:right">${esc(l.phone)} <button class="copy" data-copy="${esc(l.phone)}">העתקה</button></p>` : ''}${l.office ? `<p>${esc(l.office)}</p>` : ''}${l.hours ? `<p>שעות קבלה: ${esc(l.hours)}</p>` : ''}` : '';
+const person = (l, role) => l ? `<b>${esc(l.name)}</b>${role ? `<div class="r">${esc(role)}</div>` : ''}${l.email ? `<p><a href="mailto:${esc(l.email)}">${esc(l.email)}</a> <button class="copy" data-copy="${esc(l.email)}">העתקה</button></p>` : ''}${l.phone ? `<p class="num" style="text-align:right">${esc(l.phone)} <button class="copy" data-copy="${esc(l.phone)}">העתקה</button></p>` : ''}${l.office ? `<p>${esc(l.office)}</p>` : ''}${l.hours ? `<p>שעות קבלה: ${esc(l.hours)}</p>` : ''}${msgLink(l)}` : '';
+const LEMIDA = 'https://lemida.biu.ac.il';
+const msgLink = l => l && Number(l.lemidaId) ? `<p><a href="${LEMIDA}/message/index.php?id=${Number(l.lemidaId)}" target="_blank" rel="noopener">הודעה בלמדה ↗</a></p>` : '';
 function renderCourses(){
   const withGroups = COURSES.filter(c => c.groups && c.groups.length);
   $('groupBox').innerHTML = withGroups.length ? `<div class="groupbox"><h3>הקבוצות שלי</h3><p class="lbl" style="margin:0">בחרו קבוצה בכל קורס - האתר יציג את המפגשים והפרטים של הקבוצה שלכם. הבחירה נשמרת רק במכשיר הזה.</p><div class="g">${withGroups.map((c,i) => `<label class="lbl" style="display:grid;gap:4px">${esc(c.name)}<select data-course="${esc(c.name)}" id="grp-${i}"><option value="">לא נבחרה</option>${c.groups.map(g => `<option value="${esc(g.id)}" ${myGroups[c.name] === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>`).join('')}</div></div>` : '';
@@ -375,7 +441,7 @@ function renderCourses(){
     const ss = list.filter(s => s.course === c.name); if (!ss.length) return '';
     const done = ss.filter(s => s.to <= now).length, next = ss.find(s => s.to > now), g = groupOf(c.name);
     const periods = [...new Set(ss.map(s => s.period))], lec = (g && g.lecturer) || c.lecturer;
-    const links = [...(c.links || []), ...(g && g.zoom ? [{label: 'זום של הקבוצה', url: g.zoom}] : [])];
+    const links = [...(Number(c.lemida) ? [{label: 'הקורס בלמדה', url: `${LEMIDA}/course/view.php?id=${Number(c.lemida)}`}] : []), ...(c.links || []), ...(g && g.zoom ? [{label: 'זום של הקבוצה', url: g.zoom}] : [])];
     const ex = EXAMS.filter(e => e.course === c.name);
     return `<article class="card ${next ? '' : 'over'}">
       <h3>${esc(c.name)}</h3>
@@ -384,11 +450,14 @@ function renderCourses(){
       <dl class="facts">
         <dt>מרצה</dt><dd>${lec ? esc(lec.name) : '<em class="missing">טרם הוזן</em>'}</dd>
         ${lec && lec.email ? `<dt>מייל</dt><dd><a href="mailto:${esc(lec.email)}">${esc(lec.email)}</a></dd>` : ''}
+        ${(c.staff || []).length ? `<dt>סגל</dt><dd>${c.staff.map(p => `${esc(p.name)} <span class="lbl">(${esc(p.role || '')})</span>`).join(', ')}</dd>` : ''}
+        ${c.grading ? `<dt>ציון</dt><dd>${esc(c.grading)}</dd>` : ''}
         ${g ? `<dt>קבוצה</dt><dd>${esc(g.name)}</dd>` : ''}
         <dt>מפגש הבא</dt><dd>${next ? `${dayName(next.date)} <span class="num">${short(next.date)}</span>, <span class="num">${next.start}</span>` : '-'}</dd>
         <dt>מפגש אחרון</dt><dd class="num" style="text-align:right">${full(ss[ss.length-1].date)}</dd>
         ${ex.length ? `<dt>הערכה</dt><dd>${ex.map(e => `${esc(e.type)} <span class="num">${short(e.date)}</span>`).join(', ')}</dd>` : ''}
       </dl>
+      ${courseSummaryLink(c.name)}
       ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
       <details><summary>כל ${ss.length} המפגשים</summary><ol>${ss.map(s => `<li class="${s.to <= now ? 'past' : ''}"><span class="num">${full(s.date)}</span>${s.kind ? ' ' + esc(s.kind) : ''}</li>`).join('')}</ol></details>
     </article>`;
@@ -413,11 +482,15 @@ function renderExams(){
 
 // --- contacts ---
 function renderContacts(){
-  const ppl = [];
+  // one card per person, listing every course they teach
+  const byName = new Map();
+  const addP = (l, role) => { if (!l) return; const e = byName.get(l.name) || {l, roles: []}; e.roles.push(role); byName.set(l.name, e); };
   COURSES.forEach(c => {
-    if (c.lecturer) ppl.push(person(c.lecturer, c.name));
-    (c.groups || []).forEach(g => g.lecturer && ppl.push(person(g.lecturer, `${c.name} · ${g.name}`)));
+    addP(c.lecturer, c.name);
+    (c.staff || []).forEach(p => addP(p, `${c.name} · ${p.role || 'סגל'}`));
+    (c.groups || []).forEach(g => addP(g.lecturer, `${c.name} · ${g.name}`));
   });
+  const ppl = [...byName.values()].map(e => person(e.l, e.roles.join(' · ')));
   CONTACTS.forEach(c => ppl.push(`<b>${esc(c.name)}</b><div class="r">${esc(c.role)}</div>${c.phone ? `<p class="num" style="text-align:right">${esc(c.phone)}${c.phone2 ? ' / ' + esc(c.phone2) : ''} <button class="copy" data-copy="${esc(c.phone)}">העתקה</button></p>` : ''}${c.url ? `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">טופס יצירת קשר ↗</a></p>` : ''}`));
   const missing = COURSES.filter(c => !c.lecturer && !(c.groups || []).some(g => g.lecturer)).length;
   $('people').innerHTML = ppl.map(p => `<div class="person">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty" style="margin-top:4px">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
@@ -429,17 +502,114 @@ document.addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'העתקה'; }, 1500);
 });
 
+// --- feed: updates from email + summaries from Drive (Google Apps Script, JSONP so it works from file://) ---
+const CFG = window.SITE_CONFIG || {};
+let FEED = store.get('nz-feed'), feedState = CFG.feedUrl ? (FEED ? 'cached' : 'loading') : 'off';
+let seenAt = store.get('nz-seen') || '';
+const isoKey = iso => key(new Date(iso));
+const isoTime = iso => { const d = new Date(iso); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 6e4); return m < 2 ? 'הרגע' : m < 60 ? `לפני ${m} דקות` : m < 1440 ? `לפני ${Math.round(m/60)} שעות` : `ב-${full(isoKey(iso))}`; };
+const linkify = s => esc(s).replace(/https?:\/\/[^\s<>"']+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const courseNames = COURSES.map(c => c.name).sort((a,b) => b.length - a.length);
+const courseOfText = t => courseNames.find(n => t.includes(n)) || '';
+const updates = () => (FEED && FEED.updates || []).map(u => ({...u, course: courseOfText(u.subject + '\n' + u.text)}));
+const files = () => (FEED && FEED.summaries || []).filter(f => !f.folder);
+const folders = () => Object.fromEntries((FEED && FEED.summaries || []).filter(f => f.folder).map(f => [f.course, f.url]));
+
+function loadFeed(){
+  if (!CFG.feedUrl) return;
+  const cb = '__nzFeed' + Date.now(), s = document.createElement('script');
+  const done = () => { delete window[cb]; s.remove(); };
+  window[cb] = d => { done(); if (!d || !Array.isArray(d.updates)) return; FEED = d; feedState = 'ok'; store.set('nz-feed', d); renderFeed(); };
+  s.onerror = () => { done(); feedState = FEED ? 'stale' : 'error'; renderFeed(); };
+  s.src = CFG.feedUrl + (CFG.feedUrl.includes('?') ? '&' : '?') + 'callback=' + cb;
+  document.head.appendChild(s);
+}
+function stateLine(){
+  if (feedState === 'loading') return 'טוען…';
+  if (feedState === 'error') return 'לא הצלחנו לטעון כרגע. נסו לרענן בעוד כמה דקות.';
+  const when = FEED && FEED.updated ? ago(FEED.updated) : '';
+  if (feedState === 'stale') return `אין חיבור. מוצג המידע ששמור במכשיר (עודכן ${when}).`;
+  return when ? `עודכן ${when}` : '';
+}
+const offMsg = what => `<div class="empty"><b>${what} עדיין לא מחובר.</b><br>מנהל האתר צריך להגדיר את החיבור ל-Google (הוראות בקובץ google/README.md).</div>`;
+const updRow = (u, open) => `<article class="upd ${seenAt && u.date > seenAt ? 'new' : ''}">
+  <div class="dd"><b class="num">${short(isoKey(u.date))}</b><span class="lbl">${dayName(isoKey(u.date))} · <span class="num">${isoTime(u.date)}</span></span></div>
+  <div><div class="s">${esc(u.subject)}</div>
+    <div class="m"><span>${esc(u.from)}</span>${u.course ? `<span class="tag">${esc(u.course)}</span>` : ''}${u.files ? `<span>· ${u.files === 1 ? 'קובץ מצורף' : `<span class="num">${u.files}</span> קבצים מצורפים`} (במייל המקורי)</span>` : ''}</div>
+    ${u.text ? (open ? `<div class="body">${linkify(u.text)}</div>` : `<details><summary>להודעה המלאה</summary><div class="body">${linkify(u.text)}</div></details>`) : ''}
+  </div></article>`;
+
+function renderUpdates(){
+  $('updState').textContent = stateLine();
+  if (feedState === 'off') { $('updList').innerHTML = offMsg('עדכון אוטומטי מהמייל'); return; }
+  const all = updates(), c = $('uCourse').value, q = $('uSearch').value.trim();
+  const list = all.filter(u => (!c || u.course === c) && (!q || (u.subject + ' ' + u.text).includes(q)));
+  $('updList').innerHTML = list.map((u, i) => updRow(u, i === 0 && !c && !q)).join('') || `<div class="empty">${all.length ? 'אין עדכונים שמתאימים לסינון.' : feedState === 'loading' ? 'טוען עדכונים…' : 'אין עדכונים חדשים.'}</div>`;
+}
+function renderHomeUpdates(){
+  const list = updates().slice(0, 3);
+  $('homeUpd').innerHTML = list.length ? `<div class="hd"><h3>עדכונים אחרונים</h3><a href="#updates">לכל העדכונים ←</a></div>${list.map(u => updRow(u, false)).join('')}` : '';
+}
+function renderBadge(){
+  const n = seenAt ? updates().filter(u => u.date > seenAt).length : 0;
+  $('newBadge').hidden = !n; $('newBadge').textContent = n;
+}
+function initSeen(){ const top = updates()[0]; if (!seenAt && top) { seenAt = top.date; store.set('nz-seen', seenAt); } }
+function markSeen(){
+  const top = updates()[0]; if (!top || !seenAt) return;
+  if (top.date > seenAt) { store.set('nz-seen', top.date); setTimeout(() => { seenAt = top.date; renderBadge(); }, 4000); }
+}
+function courseSummaryLink(name){
+  const n = files().filter(f => f.course === name).length, url = folders()[name];
+  if (!n && !url) return '';
+  return `<div class="links"><a href="#summaries" data-sum="${esc(name)}">סיכומים${n ? ` (<span class="num">${n}</span>)` : ''} ←</a></div>`;
+}
+const EXT = {pdf:'PDF',doc:'Word',docx:'Word',ppt:'מצגת',pptx:'מצגת',xls:'Excel',xlsx:'Excel',jpg:'תמונה',jpeg:'תמונה',png:'תמונה',heic:'תמונה',txt:'טקסט',mp3:'הקלטה',m4a:'הקלטה',opus:'הקלטה',mp4:'וידאו'};
+const GMIME = {'application/vnd.google-apps.document':'Google Docs','application/vnd.google-apps.presentation':'מצגת','application/vnd.google-apps.spreadsheet':'גיליון'};
+function fileType(f){
+  const m = String(f.name).match(/^(.+)\.([A-Za-z0-9]{2,5})$/), ext = m ? m[2].toLowerCase() : '';
+  return { base: m && EXT[ext] ? m[1] : f.name, label: EXT[ext] || GMIME[f.type] || '' };
+}
+function renderSummaries(){
+  $('sumState').textContent = stateLine();
+  const up = $('upBtn'), c = $('sCourse').value, fl = folders();
+  const upUrl = (c && fl[c]) || CFG.summariesFolder;
+  up.hidden = !upUrl; if (upUrl) up.href = upUrl;
+  up.textContent = c && fl[c] ? `העלאת סיכום ל${c} ↗` : 'העלאת סיכום ↗';
+  if (feedState === 'off') { $('sumList').innerHTML = offMsg('מאגר הסיכומים'); return; }
+  const q = $('sSearch').value.trim(), all = files().filter(f => (!c || f.course === c) && (!q || f.name.includes(q)));
+  const by = {}; all.forEach(f => (by[f.course || 'כללי'] ||= []).push(f));
+  const order = [...COURSES.map(x => x.name), 'כללי', ...Object.keys(by)].filter((n, i, a) => by[n] && a.indexOf(n) === i);
+  $('sumList').innerHTML = order.map(n => `<section class="sgroup"><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` · <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
+    ${by[n].map(f => { const t = fileType(f); return `<div class="file"><span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(t.base)}</a>${t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}</span><span class="lbl num">${full(isoKey(f.date))}</span></div>`; }).join('')}</section>`).join('')
+    || `<div class="empty">${files().length ? 'אין קבצים שמתאימים לסינון.' : feedState === 'loading' ? 'טוען…' : '<b>עדיין אין סיכומים.</b><br>יש לכם סיכום מהוואטסאפ? לחצו על "העלאת סיכום" ושמרו אותו בתיקייה של הקורס.'}</div>`;
+}
+function fillCourseSelects(){
+  const opts = COURSES.map(c => `<option>${esc(c.name)}</option>`).join('');
+  $('uCourse').innerHTML += opts; $('sCourse').innerHTML += opts;
+}
+function renderFeed(){ initSeen(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); renderCourses(); if (curView === 'updates') markSeen(); }
+['uCourse','uSearch'].forEach(id => $(id).addEventListener('input', renderUpdates));
+['sCourse','sSearch'].forEach(id => $(id).addEventListener('input', renderSummaries));
+document.addEventListener('click', e => { const a = e.target.closest('[data-sum]'); if (a) { $('sCourse').value = a.dataset.sum; renderSummaries(); } });
+
 // --- routing ---
-const VIEWS = ['next','week','schedule','courses','exams','contacts'];
+const VIEWS = ['next','updates','week','schedule','courses','exams','summaries','contacts'];
+let curView = '';
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'next';
+  curView = v;
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  if (v === 'updates') markSeen();
 }
-function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); }
+function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); }
 addEventListener('hashchange', route);
-route(); renderEverything();
+fillCourseSelects(); initSeen();
+route(); renderEverything(); loadFeed();
 setInterval(() => { renderWeek(); }, 300000);
+setInterval(loadFeed, 600000);
 }
 </script>
 </body>
