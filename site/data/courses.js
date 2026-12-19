@@ -14,17 +14,18 @@
 //  • links: [ { label: "...", url: "https://..." } ]
 //
 //  שמות הקורסים (name) חייבים להיות זהים לשמות בלוח הזמנים.
-//  מקור פרטי הסגל: רשימות המשתתפים והסילבוסים בלמדה (19.12.2026). כתובות המייל של המרצים לא מוצגות בלמדה.
+//  מקור פרטי הסגל: רשימות המשתתפים והסילבוסים בלמדה (19.12.2026). כתובות המייל: מתיאור קבוצת הוואטסאפ של המחזור (19.12.2026).
 
-const KINBERG = { name: "ד\"ר זהבית לוי קינברג", lemidaId: 59969 };
+const KINBERG = { name: "ד\"ר זהבית לוי קינברג", email: "zehavit.kinberg@gmail.com", lemidaId: 59969 };
+const TAL = { name: "ד\"ר טל יעקובוביץ", email: "yako1990@gmail.com", lemidaId: 15301 };
 
 window.COURSES = [
-  { name: "מבוא לפסיכולוגיה", lemida: 113237, lecturer: { name: "אמיר זילבר", lemidaId: 10974 }, groups: [], links: [], note: "" },
-  { name: "פסיכולוגיה חברתית", lemida: 115885, lecturer: { name: "יערה טורן", lemidaId: 59103 }, groups: [], links: [], note: "" },
+  { name: "מבוא לפסיכולוגיה", lemida: 113237, lecturer: { name: "אמיר זילבר", email: "amir.zilber@gmail.com", lemidaId: 10974 }, groups: [], links: [], note: "" },
+  { name: "פסיכולוגיה חברתית", lemida: 115885, lecturer: { name: "יערה טורן", email: "Yaara.toren@gmail.com", lemidaId: 59103 }, groups: [], links: [], note: "" },
   { name: "תאוריות בקרימינולוגיה", lemida: 113239, lecturer: KINBERG, groups: [], links: [], note: "הרצאה ותרגיל",
     staff: [
-      { name: "ד\"ר טל יעקובוביץ", role: "מתרגל/ת", lemidaId: 15301 },
-      { name: "ערן מרטון", role: "מתרגל/ת", lemidaId: 209522 },
+      { ...TAL, role: "מתרגל/ת" },
+      { name: "ערן מרטון", role: "מתרגל/ת", email: "martone@biu.ac.il", lemidaId: 209522 },
       { name: "מורן דודיאן", role: "סגל הקורס", lemidaId: 4714 },
     ],
     grading: "מבחן סמסטר א' 50%, מבחן סמסטר ב' 50%. ציון עובר: 60 בכל מבחן." },
@@ -32,14 +33,14 @@ window.COURSES = [
     grading: "בחינה מסכמת 90%, מטלת אמצע 10%." },
   { name: "כתיבה מדעית", lemida: 115904, lecturer: null, links: [], note: "2 קבוצות",
     groups: [
-      { id: "yael", name: "קבוצה של יעל סקה", lecturer: { name: "יעל סקה", lemidaId: 59948 } },
-      { id: "tal", name: "קבוצה של טל יעקובוביץ", lecturer: { name: "ד\"ר טל יעקובוביץ", lemidaId: 15301 } },
+      { id: "yael", name: "קבוצה של יעל סקה", lecturer: { name: "יעל סקה", email: "Yaelsaka@walla.co.il", lemidaId: 59948 } },
+      { id: "tal", name: "קבוצה של טל יעקובוביץ", lecturer: TAL },
     ] },
   { name: "פרופילאות פלילית", lemida: 116247, lecturer: KINBERG, groups: [], links: [], note: "",
     grading: "מבחן מסכם 90% (ציון עובר במבחן: 60), מטלת אמצע 10%." },
   { name: "סטטיסטיקה א'", lemida: 115910, lecturer: { name: "דפנה עציון", lemidaId: 19661 }, groups: [], links: [], note: "5 מפגשים" },
-  { name: "סיפורי המקרא ומה שקרה", lemida: 116470, lecturer: { name: "עמית דגן", lemidaId: 1945 }, groups: [], links: [], note: "2 מפגשים" },
-  { name: "בינה מלאכותית ואוריינות אקדמית", lemida: 117940, lecturer: null, groups: [], links: [], note: "קורס מקוון, מפגשי זום",
+  { name: "סיפורי המקרא ומה שקרה", lemida: 116470, lecturer: { name: "עמית דגן", email: "amit.dagan@biu.ac.il", lemidaId: 1945 }, groups: [], links: [], note: "2 מפגשים" },
+  { name: "בינה מלאכותית ואוריינות אקדמית", lemida: 117940, lecturer: { name: "יניב פוקס", email: "yaniv.fox@biu.ac.il" }, groups: [], links: [], note: "קורס מקוון, מפגשי זום",
     grading: "מטלה סופית 60% מהציון (טרם פורסמה)." },
   { name: "אכיפת החוק", lecturer: null, groups: [], links: [], note: "קורס חופשת סמסטר" },
   { name: "תקשורת שכנועית", lecturer: null, groups: [], links: [], note: "" },
