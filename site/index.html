@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script>try{if(JSON.parse(localStorage.getItem("nz-theme"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <title>ניצבים כ"ה - לוח התואר</title>
 <meta name="claude:search" content="אתר לא רשמי לסטודנטים בתוכנית ניצבים בבר-אילן, שנה א' תשפ&quot;ז. מציג את השיעור הבא עם ספירה לאחור, לוח שבועי, לוח מפגשים מלא עם סינון לפי קורס, כרטיסי קורסים, מבחנים ומטלות ופרטי קשר. עיצוב לוח זמנים נקי בשחור, לבן ואדום, מימין לשמאל ומותאם לטלפון.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23e4002b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%23fff%22 text-anchor=%22middle%22%3E%D7%A0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0a0a0a,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;--red-ink:light-dark(#c10024,#ff4d6a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#f6f4fb,#13111c);--card:light-dark(#fff,#1d1a29);--ink:light-dark(#1c1a2b,#f1eff8);--mut:light-dark(#5e5a70,#a9a5ba);--line:light-dark(#e5e1ef,#302c40);--soft:light-dark(#f1eef8,#262236);--red:#e4002b;--red-ink:light-dark(#c10024,#ff5c77);--grad:linear-gradient(115deg,#d6002a 0%,#c3126a 55%,#7a2bc4 100%)}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
 a{color:inherit}button,select,input{font:inherit;color:inherit}
@@ -31,16 +32,18 @@ h2:focus{outline:none}
 <p class="sr" id="live" aria-live="polite"></p>
 
 <style>
-header{border-top:10px solid var(--ink)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:14px}
-header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
-header p{margin:4px 0 0;color:var(--mut);font-size:14px}
-header .src{font-size:13px;color:var(--mut);text-align:end}
-nav{border-block:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+body>header{background:var(--grad);color:#fff}
+body>header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:22px;padding-bottom:20px}
+body>header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
+body>header p{margin:6px 0 0;color:#fff;opacity:.9;font-size:15px}
+body>header .src{font-size:13px;color:#fff;opacity:.9;text-align:end;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
+.theme{min-height:40px;padding:0 14px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.theme:hover{background:rgba(255,255,255,.26)}
+nav{border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgb(40 20 80 / .06);position:relative;z-index:5}
 @media(min-width:900px){nav{position:sticky;top:0}}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;position:relative;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
-nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+nav a[aria-current=page]{color:var(--red-ink);border-bottom-color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent)}
 nav a:hover{color:var(--ink)}
 .badge{margin-inline-start:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:10px}
 .badge[hidden]{display:none}
@@ -53,7 +56,7 @@ nav .ic{font-size:17px;line-height:1}
       <h1>ניצבים כ"ה · שנה א'</h1>
       <p>קרימינולוגיה, פסיכולוגיה וביטחון · בר-אילן · תשפ"ז</p>
     </div>
-    <div class="src">אתר לא רשמי של הסטודנטים · <span id="srcLine"></span></div>
+    <div class="src"><span>אתר לא רשמי של הסטודנטים · <span id="srcLine"></span></span><button class="theme" id="themeBtn" type="button"></button></div>
   </div>
 </header>
 <nav aria-label="ניווט ראשי"><div class="wrap" id="nav">
@@ -73,8 +76,10 @@ nav .ic{font-size:17px;line-height:1}
 section.view{display:none;padding:28px 0 56px}
 section.view.on{display:block}
 h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--red));margin-inline-end:7px;vertical-align:1px;flex:none}
+.tag.cc{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
 .intro{margin:0 0 22px;max-width:62ch;color:var(--mut);font-size:16px}
-.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .lbl{font-size:14px;color:var(--mut);font-weight:500}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);background:var(--soft)}
@@ -86,9 +91,9 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 
 <!-- ===== הבא בתור ===== -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-top:4px solid var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgb(40 20 80 / .07)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
-.hero-main{padding:22px 0 26px;padding-inline-end:28px}
+.hero-main{padding:24px 26px 28px;background:color-mix(in srgb,var(--c,var(--red)) 11%,var(--card));border-top:6px solid var(--c,var(--red))}
 @media(min-width:761px){.hero-main{border-inline-end:1px solid var(--line)}}
 .status{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--red-ink)}
 .status i{width:12px;height:12px;background:var(--red);display:inline-block}
@@ -104,9 +109,10 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .count .cl{flex-basis:100%;min-width:0;font-weight:700;color:var(--mut);font-size:15px;margin-bottom:-10px}
 .count b{display:block;font-size:34px;font-weight:900;line-height:1}
 .count span{font-size:13px;color:var(--mut)}
-.hero-side{padding:22px 0 26px;padding-inline-start:28px}
-@media(max-width:760px){.hero-side{padding-inline-start:0;border-top:1px solid var(--line)}}
+.hero-side{padding:24px 26px 28px}
+@media(max-width:760px){.hero-side{border-top:1px solid var(--line)}}
 .day-list{list-style:none;margin:0;padding:0}
+.day-list li:last-child{border-bottom:0}
 .day-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .day-list li.cur{font-weight:800}
 .day-list li.cur .num{color:var(--red-ink)}
@@ -114,13 +120,14 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .day-list .num{font-weight:700;font-size:15px}
 .tiles{margin-top:40px}
 .tiles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.tiles a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;text-decoration:none}
-.tiles a:hover{border-color:var(--ink)}
-.tiles .ic{grid-row:span 2;font-size:26px}
+.tiles a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;padding:14px 16px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:2px solid color-mix(in srgb,var(--c) 28%,var(--line));border-radius:16px;text-decoration:none;transition:transform .15s}
+.tiles a:hover{border-color:var(--c);transform:translateY(-2px)}
+.tiles .ic{grid-row:span 2;font-size:24px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,var(--card))}
 .tiles b{font-size:17px}
 .tiles span.d{font-size:14px;color:var(--mut);line-height:1.35}
-@media(max-width:560px){.tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles a{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px}.tiles .ic{grid-row:auto;font-size:22px}}
-.soon{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+@media(max-width:560px){.tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles a{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px}.tiles .ic{grid-row:auto;font-size:20px;width:40px;height:40px}}
+.soon{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.soon li:last-child{border-bottom:0}
 .soon ul{list-style:none;margin:0;padding:0}
 .soon li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
 </style>
@@ -136,20 +143,20 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
     </div>
     <div class="home-upd" id="homeUpd"></div>
     <div class="soon">
-      <div><h3>מבחנים ומטלות קרובים</h3><ul id="soonExams"></ul></div>
-      <div><h3>חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
-      <div><h3>קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
+      <div class="panel"><h3>📝 מבחנים ומטלות קרובים</h3><ul id="soonExams"></ul></div>
+      <div class="panel"><h3>🎉 חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
+      <div class="panel"><h3>🏁 קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
     </div>
     <section class="tiles" aria-labelledby="h-tiles">
       <h3 id="h-tiles">מה יש באתר</h3>
       <ul>
-        <li><a href="#updates"><span class="ic" aria-hidden="true">📣</span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
-        <li><a href="#week"><span class="ic" aria-hidden="true">📅</span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
-        <li><a href="#schedule"><span class="ic" aria-hidden="true">🗓️</span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
-        <li><a href="#courses"><span class="ic" aria-hidden="true">📚</span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
-        <li><a href="#exams"><span class="ic" aria-hidden="true">📝</span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
-        <li><a href="#summaries"><span class="ic" aria-hidden="true">📄</span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
-        <li><a href="#contacts"><span class="ic" aria-hidden="true">☎️</span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
+        <li><a href="#updates" style="--c:#e4002b"><span class="ic" aria-hidden="true">📣</span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
+        <li><a href="#week" style="--c:#2f6fed"><span class="ic" aria-hidden="true">📅</span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
+        <li><a href="#schedule" style="--c:#0e9f6e"><span class="ic" aria-hidden="true">🗓️</span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
+        <li><a href="#courses" style="--c:#8b5cf6"><span class="ic" aria-hidden="true">📚</span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
+        <li><a href="#exams" style="--c:#f59e0b"><span class="ic" aria-hidden="true">📝</span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
+        <li><a href="#summaries" style="--c:#06b6d4"><span class="ic" aria-hidden="true">📄</span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
+        <li><a href="#contacts" style="--c:#ec4899"><span class="ic" aria-hidden="true">☎️</span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
       </ul>
     </section>
   </div>
@@ -187,8 +194,8 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <!-- ===== השבוע ===== -->
 <style>
 .weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);font-weight:700;cursor:pointer}
-.btn:hover{background:var(--ink);color:var(--bg)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--red-ink);color:var(--red-ink)}
 .btn.ghost{border-color:var(--line)}
 .weekbar .range{font-size:22px;font-weight:800;margin-inline:6px}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -196,7 +203,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .day .slot:last-child{border-bottom:0}
 .day header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .day header b{font-size:22px;font-weight:900}
-.slot{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px;padding:12px 0;padding-inline-start:10px;border-inline-start:4px solid var(--c,transparent);margin-block:4px;border-bottom:1px solid var(--line)}
 .slot .num{font-weight:800;font-size:15px;padding-top:2px}
 .slot .c{font-weight:800;font-size:17px;line-height:1.3}
 .slot .k{font-size:14px;color:var(--mut)}
@@ -210,7 +217,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
     <p class="intro">כל המפגשים של השבוע, לפי ימים. היום מסומן באדום, ומה שכבר עבר מופיע באפור.</p>
     <div class="weekbar">
       <button class="btn ghost" id="wkPrev" aria-label="שבוע קודם">→ הקודם</button>
-      <button class="btn" id="wkNow">השבוע</button>
+      <button class="btn red" id="wkNow">השבוע</button>
       <button class="btn ghost" id="wkNext" aria-label="שבוע הבא">הבא ←</button>
       <span class="range num" id="wkRange"></span>
     </div>
@@ -222,11 +229,11 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
-select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--bg);border-radius:10px}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--card);border-radius:10px}
 select:focus,input:focus{border-color:var(--ink)}
 .tog{display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:44px;font-size:15px!important;color:var(--ink)!important}
 .tog input{width:20px;height:20px;accent-color:var(--red)}
-.period{margin:30px 0 6px;font-size:24px;font-weight:900;border-top:4px solid var(--ink);padding-top:10px}
+.period{display:inline-block;margin:30px 0 8px;font-size:20px;font-weight:800;background:var(--grad);color:#fff;padding:5px 18px;border-radius:999px}
 .drow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.drow{grid-template-columns:minmax(0,1fr);gap:6px}}
 .drow .dd b{font-size:20px;font-weight:900;display:block;line-height:1.1}
@@ -236,6 +243,7 @@ select:focus,input:focus{border-color:var(--ink)}
 .drow li{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px}
 .drow li .num{font-weight:700;color:var(--mut)}
 .drow li .c{font-weight:700}
+.drow li > span:last-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
 .count-line{color:var(--mut);font-size:14px;margin:-8px 0 8px}
 </style>
 <section class="view" id="v-schedule" aria-labelledby="h-schedule">
@@ -254,9 +262,10 @@ select:focus,input:focus{border-color:var(--ink)}
 
 <!-- ===== קורסים ===== -->
 <style>
-.groupbox{background:var(--soft);border-radius:14px;padding:18px 20px;margin-bottom:28px;border-inline-start:6px solid var(--red)}
+.groupbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:28px;border-inline-start:6px solid var(--red)}
 .groupbox .g{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{border-top:6px solid var(--c,var(--line))}
 .card.over{background:var(--bg)}
 .card h3{font-size:22px;line-height:1.2;margin-bottom:6px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -271,7 +280,7 @@ select:focus,input:focus{border-color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .links a{font-weight:700;font-size:14px}
 .missing{color:var(--mut);font-weight:400;font-style:normal}
-.gpick{background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0 4px;border-inline-start:4px solid var(--red)}
+.gpick{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0 4px;border-inline-start:4px solid var(--red)}
 .gpick .lbl{display:block;margin-bottom:6px}
 .gpick .opts{display:flex;flex-wrap:wrap;gap:6px}
 .gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
@@ -289,6 +298,7 @@ select:focus,input:focus{border-color:var(--ink)}
 
 <!-- ===== מבחנים ומטלות ===== -->
 <style>
+.ex .c{display:flex;align-items:baseline}
 .ex{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 @media(max-width:560px){.ex{grid-template-columns:5.6em minmax(0,1fr)}.ex .left{grid-column:2}}
 .ex .date b{display:block;font-size:30px;font-weight:900;line-height:1}
@@ -309,8 +319,8 @@ select:focus,input:focus{border-color:var(--ink)}
 .sumbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.red:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.sgroup{margin-bottom:16px}
+.btn.red:hover{filter:brightness(.9);color:#fff}
+.sgroup{margin-bottom:16px;border-top:6px solid var(--c,var(--line))}
 .sgroup .file:last-child{border-bottom:0}
 .sgroup header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sgroup header h3{margin:0}
@@ -338,6 +348,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 <!-- ===== מרצים וקשר ===== -->
 <style>
+.person{border-top:6px solid var(--c,var(--line))}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .person b{font-size:19px;display:block}
 .person .r{color:var(--mut);font-size:14px;margin-bottom:8px}
@@ -359,7 +370,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </main>
 
 <style>
-footer{border-top:10px solid var(--ink);padding:18px 0 40px;color:var(--mut);font-size:13px}
+footer{background:var(--card);border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mut);font-size:13px}
 </style>
 <footer><div class="wrap">
   האתר אינו רשמי. המקור המחייב הוא <a href="https://mzb.biu.ac.il/node/5754">לוח הזמנים באתר המדור</a> ומערכת למידה. מצאתם טעות? עדכנו את מנהל האתר.
@@ -388,6 +399,11 @@ const courseBy = Object.fromEntries(COURSES.map(c => [c.name, c]));
 const groupOf = name => { const c = courseBy[name]; if (!c || !c.groups || !c.groups.length) return null; return c.groups.find(g => g.id === myGroups[name]) || null; };
 const visible = s => !s.group || !myGroups[s.course] || myGroups[s.course] === s.group;
 
+const PAL = ['#2f6fed','#e4002b','#0e9f6e','#8b5cf6','#f59e0b','#ec4899','#06b6d4','#f97316','#14b8a6','#6366f1','#84cc16','#d946ef','#0ea5e9','#b45309'];
+const cIdx = new Map(); [...COURSES.map(c => c.name), ...S.sessions.map(s => s.course)].forEach(n => { if (!cIdx.has(n)) cIdx.set(n, cIdx.size); });
+const cc = n => PAL[(cIdx.get(n) ?? 0) % PAL.length];
+const cv = n => `style="--c:${cc(n)}"`;
+const dot = n => `<i class="dot" ${cv(n)} aria-hidden="true"></i>`;
 const sessions = S.sessions.map(s => ({...s, from: pd(s.date, s.start), to: pd(s.date, s.end)}));
 const mine = () => sessions.filter(visible);
 const kindTxt = s => [s.kind, s.meeting ? `מפגש ${s.meeting}` : '', s.online ? 'זום' : '', s.last ? 'מפגש אחרון' : ''].filter(Boolean).join(' · ');
@@ -402,6 +418,7 @@ function renderNext(){
   const hm = $('heroMain');
   if (!nxt) { hm.innerHTML = '<p class="status"><i></i>שנת הלימודים הסתיימה</p><div class="big-course">בהצלחה!</div>'; $('sideList').innerHTML=''; return; }
   const g = groupOf(nxt.course);
+  hm.style.setProperty('--c', cc(nxt.course));
   hm.innerHTML = `
     <p class="status ${cur ? 'live' : ''}"><i></i>${cur ? 'מתקיים עכשיו' : 'השיעור הבא'}</p>
     <div class="big-course">${esc(nxt.course)}</div>
@@ -410,7 +427,7 @@ function renderNext(){
     <div class="count" id="count"></div>`;
   const day = list.filter(s => s.date === nxt.date);
   $('sideTitle').textContent = cur || nxt.date === key(now) ? 'היום' : `${dayName(nxt.date)} ${short(nxt.date)}`;
-  $('sideList').innerHTML = day.map(s => `<li class="${s === nxt ? 'cur' : s.to <= now ? 'done' : ''}"><span class="num">${s.start}–${s.end}</span><span>${esc(s.course)}${s.kind ? ' <span class="lbl">' + esc(s.kind) + '</span>' : ''}</span></li>`).join('');
+  $('sideList').innerHTML = day.map(s => `<li class="${s === nxt ? 'cur' : s.to <= now ? 'done' : ''}"><span class="num">${s.start}–${s.end}</span><span>${dot(s.course)}${esc(s.course)}${s.kind ? ' <span class="lbl">' + esc(s.kind) + '</span>' : ''}</span></li>`).join('');
   clearInterval(timer);
   const tick = () => {
     const t = new Date(), target = cur ? nxt.to : nxt.from; let ms = Math.max(0, target - t);
@@ -443,7 +460,7 @@ function renderWeek(){
     out.push(`<div class="day panel ${k === tk ? 'today' : ''}"><header><b>יום ${DAYS[i]}</b><span class="num lbl">${short(k)}</span></header>
       ${hol && !hol.classes ? `<div class="holi">${esc(hol.name)} · אין לימודים</div>` : ''}
       ${hol && hol.classes ? `<p class="lbl">${esc(hol.name)}</p>` : ''}
-      ${ss.map(s => `<div class="slot ${s.to <= now ? 'past' : s.from <= now ? 'now' : ''}"><span class="num">${s.start}–${s.end}</span><div><div class="c">${esc(s.course)}</div><div class="k">${esc(kindTxt(s))}</div></div></div>`).join('')}
+      ${ss.map(s => `<div class="slot ${s.to <= now ? 'past' : s.from <= now ? 'now' : ''}" ${cv(s.course)}><span class="num">${s.start}–${s.end}</span><div><div class="c">${esc(s.course)}</div><div class="k">${esc(kindTxt(s))}</div></div></div>`).join('')}
     </div>`);
   }
   $('wkDays').innerHTML = out.join('') || '<div class="empty">אין מפגשים בשבוע הזה.</div>';
@@ -467,7 +484,7 @@ function renderAll(){
   Object.keys(byDate).sort().forEach(d => {
     const ss = byDate[d];
     if (ss[0].period !== lastP) { lastP = ss[0].period; html += `<div class="period">${esc(lastP)}</div>`; }
-    html += `<div class="drow ${d < tk ? 'past' : d === tk ? 'today' : ''}"><div class="dd"><b class="num">${full(d)}</b><span class="lbl">${dayName(d)}</span></div><ul>${ss.map(s => `<li><span class="num">${s.start}–${s.end}</span><span><span class="c">${esc(s.course)}</span>${kindTxt(s) ? ' <span class="lbl">' + esc(kindTxt(s)) + '</span>' : ''}</span></li>`).join('')}</ul></div>`;
+    html += `<div class="drow ${d < tk ? 'past' : d === tk ? 'today' : ''}"><div class="dd"><b class="num">${full(d)}</b><span class="lbl">${dayName(d)}</span></div><ul>${ss.map(s => `<li><span class="num">${s.start}–${s.end}</span><span><span class="c">${dot(s.course)}${esc(s.course)}</span>${kindTxt(s) ? ' <span class="lbl">' + esc(kindTxt(s)) + '</span>' : ''}</span></li>`).join('')}</ul></div>`;
   });
   $('allList').innerHTML = html || '<div class="empty">אין מפגשים לפי הסינון הזה.</div>';
 }
@@ -490,7 +507,7 @@ function renderCourses(){
     const ex = EXAMS.filter(e => e.course === c.name && (!e.group || !myGroups[c.name] || myGroups[c.name] === e.group));
     const hasG = !!(c.groups && c.groups.length);
     const pick = hasG ? `<div class="gpick" role="radiogroup" aria-label="הקבוצה שלי ב${esc(c.name)}"><span class="lbl">באיזו קבוצה אתם?</span><div class="opts">${c.groups.map(x => `<label><input type="radio" name="gp-${esc(c.name)}" data-course="${esc(c.name)}" value="${esc(x.id)}" ${myGroups[c.name] === x.id ? 'checked' : ''}>${esc(x.lecturer ? x.lecturer.name : x.name)}</label>`).join('')}</div></div>` : '';
-    return `<article class="card panel ${next ? '' : 'over'}">
+    return `<article class="card panel ${next ? '' : 'over'}" ${cv(c.name)}>
       <h3>${esc(c.name)}</h3>
       <div class="meta">${periods.map(p => `<span class="tag">${esc(p)}</span>`).join('')}${c.note ? `<span class="tag red">${esc(c.note)}</span>` : ''}${!next ? '<span class="tag fill">הסתיים</span>' : ''}</div>
       ${pick}
@@ -525,7 +542,7 @@ function renderExams(){
   const t0 = pd(tk), until = d => { const n = Math.round((pd(d) - t0) / 864e5); return n < 0 ? 'עבר' : n === 0 ? 'היום' : n === 1 ? 'מחר' : `בעוד <span class="num">${n}</span> ימים`; };
   $('examList').innerHTML = list.map(e => `<div class="ex ${e.date < tk ? 'past' : e.date <= in7 ? 'urgent' : ''}">
     <div class="date"><b class="num">${short(e.date)}</b><span class="lbl">${dayName(e.date)}</span></div>
-    <div><div class="c">${esc(e.course)}</div><div>${esc(e.title || '')}${e.time ? ` · <span class="num">${esc(e.time)}</span>` : ''}${e.place ? ` · ${esc(e.place)}` : ''}</div>${e.note ? `<div class="lbl">${esc(e.note)}</div>` : ''}</div>
+    <div><div class="c">${dot(e.course)}${esc(e.course)}</div><div>${esc(e.title || '')}${e.time ? ` · <span class="num">${esc(e.time)}</span>` : ''}${e.place ? ` · ${esc(e.place)}` : ''}</div>${e.note ? `<div class="lbl">${esc(e.note)}</div>` : ''}</div>
     <div class="left"><span class="tag ${e.type === 'מבחן' ? 'fill' : 'red'}">${esc(e.type)}</span><div class="lbl" style="margin-top:6px">${until(e.date)}</div></div></div>`).join('');
 }
 
@@ -542,7 +559,7 @@ function renderContacts(){
   const ppl = [...byName.values()].map(e => person(e.l, e.roles.join(' · ')));
   CONTACTS.forEach(c => ppl.push(`<b>${esc(c.name)}</b><div class="r">${esc(c.role)}</div>${c.phone ? `<p class="num" style="text-align:right">${esc(c.phone)}${c.phone2 ? ' / ' + esc(c.phone2) : ''} <button class="copy" data-copy="${esc(c.phone)}">העתקה</button></p>` : ''}${c.url ? `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">טופס יצירת קשר ↗</a></p>` : ''}`));
   const missing = COURSES.filter(c => !c.lecturer && !(c.groups || []).some(g => g.lecturer)).length;
-  $('people').innerHTML = ppl.map(p => `<div class="person panel">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
+  $('people').innerHTML = ppl.map((p, i) => `<div class="person panel" style="--c:${PAL[i % PAL.length]}">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
   $('links').innerHTML = LINKS.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join('');
 }
 document.addEventListener('click', async e => {
@@ -585,7 +602,7 @@ const offMsg = what => `<div class="empty"><b>${what} עדיין לא מחובר
 const updRow = (u, open) => `<article class="upd ${seenAt && u.date > seenAt ? 'new' : ''}">
   <div class="dd"><b class="num">${short(isoKey(u.date))}</b><span class="lbl">${dayName(isoKey(u.date))} · <span class="num">${isoTime(u.date)}</span></span></div>
   <div><div class="s">${esc(u.subject)}</div>
-    <div class="m"><span>${esc(u.from)}</span>${u.course ? `<span class="tag">${esc(u.course)}</span>` : ''}${u.files ? `<span>· ${u.files === 1 ? 'קובץ מצורף' : `<span class="num">${u.files}</span> קבצים מצורפים`} (במייל המקורי)</span>` : ''}</div>
+    <div class="m"><span>${esc(u.from)}</span>${u.course ? `<span class="tag cc" ${cv(u.course)}>${esc(u.course)}</span>` : ''}${u.files ? `<span>· ${u.files === 1 ? 'קובץ מצורף' : `<span class="num">${u.files}</span> קבצים מצורפים`} (במייל המקורי)</span>` : ''}</div>
     ${u.text ? (open ? `<div class="body">${linkify(u.text)}</div>` : `<details><summary>להודעה המלאה</summary><div class="body">${linkify(u.text)}</div></details>`) : ''}
   </div></article>`;
 
@@ -630,7 +647,7 @@ function renderSummaries(){
   const q = $('sSearch').value.trim(), all = files().filter(f => (!c || f.course === c) && (!q || f.name.includes(q)));
   const by = {}; all.forEach(f => (by[f.course || 'כללי'] ||= []).push(f));
   const order = [...COURSES.map(x => x.name), 'כללי', ...Object.keys(by)].filter((n, i, a) => by[n] && a.indexOf(n) === i);
-  $('sumList').innerHTML = order.map(n => `<section class="sgroup panel"><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` · <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
+  $('sumList').innerHTML = order.map(n => `<section class="sgroup panel" ${cv(n)}><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` · <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
     ${by[n].map(f => { const t = fileType(f), dm = t.base.match(/^(\d{4}-\d{2}-\d{2})[\s_–-]+(.+)$/), title = dm ? dm[2] : t.base; return `<div class="file"><span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(title)}</a>${t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}${f.desc ? `<span class="fdesc">${esc(f.desc)}</span>` : ''}</span><span class="lbl num">${dm ? 'שיעור ' : ''}${full(dm ? dm[1] : isoKey(f.date))}</span></div>`; }).join('')}</section>`).join('')
     || `<div class="empty">${files().length ? 'אין קבצים שמתאימים לסינון.' : feedState === 'loading' ? 'טוען…' : '<b>עדיין אין סיכומים.</b><br>יש לכם סיכום מהוואטסאפ? לחצו על "העלאת סיכום" ושמרו אותו בתיקייה של הקורס.'}</div>`;
 }
@@ -655,6 +672,10 @@ function route(){
 }
 function focusView(){ const h = document.querySelector('#v-' + curView + ' h2'); if (h) { h.tabIndex = -1; h.focus(); } }
 function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); }
+const themeBtn = $('themeBtn');
+const setTheme = t => { if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; themeBtn.textContent = t === 'dark' ? '☀️ מצב בהיר' : '🌙 מצב כהה'; themeBtn.setAttribute('aria-pressed', t === 'dark'); };
+setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('nz-theme', t); setTheme(t); };
 addEventListener('hashchange', () => { route(); focusView(); });
 fillCourseSelects(); initSeen();
 route(); renderEverything(); loadFeed();
