@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>ניצבים כ"ה - לוח התואר</title>
 <meta name="claude:search" content="אתר לא רשמי לסטודנטים בתוכנית ניצבים בבר-אילן, שנה א' תשפ&quot;ז. מציג את השיעור הבא עם ספירה לאחור, לוח שבועי, לוח מפגשים מלא עם סינון לפי קורס, כרטיסי קורסים, מבחנים ומטלות ופרטי קשר. עיצוב לוח זמנים נקי בשחור, לבן ואדום, מימין לשמאל ומותאם לטלפון.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23e4002b%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%23fff%22 text-anchor=%22middle%22%3E%D7%A0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -18,10 +19,16 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .scroll{overflow-x:auto}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+h2:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<p class="sr" id="live" aria-live="polite"></p>
 
 <style>
 header{border-top:10px solid var(--ink)}
@@ -32,11 +39,13 @@ header .src{font-size:13px;color:var(--mut);text-align:end}
 nav{border-block:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
 @media(min-width:900px){nav{position:sticky;top:0}}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
+nav a{flex:none;position:relative;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
 nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
 nav a:hover{color:var(--ink)}
 .badge{margin-inline-start:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:10px}
 .badge[hidden]{display:none}
+nav .ic{font-size:17px;line-height:1}
+@media(max-width:759px){nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 6px}nav a{flex-direction:column;justify-content:center;gap:3px;min-height:64px;padding:6px 2px;font-size:13px;line-height:1.15;text-align:center;border-bottom-width:3px}nav .ic{font-size:21px}.badge{position:absolute;top:4px;inset-inline-end:8px;margin:0}}
 </style>
 <header>
   <div class="wrap">
@@ -48,14 +57,14 @@ nav a:hover{color:var(--ink)}
   </div>
 </header>
 <nav aria-label="ניווט ראשי"><div class="wrap" id="nav">
-  <a href="#next">הבא בתור</a>
-  <a href="#updates">עדכונים<span class="badge num" id="newBadge" hidden></span></a>
-  <a href="#week">השבוע</a>
-  <a href="#schedule">לוח מלא</a>
-  <a href="#courses">קורסים</a>
-  <a href="#exams">מבחנים ומטלות</a>
-  <a href="#summaries">סיכומים</a>
-  <a href="#contacts">מרצים וקשר</a>
+  <a href="#next"><span class="ic" aria-hidden="true">⏰</span><span>הבא בתור</span></a>
+  <a href="#updates"><span class="ic" aria-hidden="true">📣</span><span>עדכונים</span><span class="badge num" id="newBadge" hidden></span></a>
+  <a href="#week"><span class="ic" aria-hidden="true">📅</span><span>השבוע</span></a>
+  <a href="#schedule"><span class="ic" aria-hidden="true">🗓️</span><span>לוח מלא</span></a>
+  <a href="#courses"><span class="ic" aria-hidden="true">📚</span><span>קורסים</span></a>
+  <a href="#exams"><span class="ic" aria-hidden="true">📝</span><span>מבחנים ומטלות</span></a>
+  <a href="#summaries"><span class="ic" aria-hidden="true">📄</span><span>סיכומים</span></a>
+  <a href="#contacts"><span class="ic" aria-hidden="true">☎️</span><span>מרצים וקשר</span></a>
 </div></nav>
 
 <main id="main">
@@ -63,12 +72,14 @@ nav a:hover{color:var(--ink)}
 <style>
 section.view{display:none;padding:28px 0 56px}
 section.view.on{display:block}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.intro{margin:0 0 22px;max-width:62ch;color:var(--mut);font-size:16px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 h3{font-size:19px;margin:0 0 10px;font-weight:800}
-.lbl{font-size:13px;color:var(--mut);font-weight:500}
-.empty{border:2px dashed var(--line);padding:22px;color:var(--mut);background:var(--soft)}
+.lbl{font-size:14px;color:var(--mut);font-weight:500}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);background:var(--soft)}
 .empty b{color:var(--ink)}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border:1.5px solid currentColor;line-height:1.5}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
 .tag.red{color:var(--red-ink)}
 .tag.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
@@ -90,6 +101,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .when .d{font-size:20px;font-weight:700}
 .count{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
 .count div{min-width:64px}
+.count .cl{flex-basis:100%;min-width:0;font-weight:700;color:var(--mut);font-size:15px;margin-bottom:-10px}
 .count b{display:block;font-size:34px;font-weight:900;line-height:1}
 .count span{font-size:13px;color:var(--mut)}
 .hero-side{padding:22px 0 26px;padding-inline-start:28px}
@@ -100,13 +112,21 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .day-list li.cur .num{color:var(--red-ink)}
 .day-list li.done{color:var(--mut);text-decoration:line-through}
 .day-list .num{font-weight:700;font-size:15px}
+.tiles{margin-top:40px}
+.tiles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tiles a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;text-decoration:none}
+.tiles a:hover{border-color:var(--ink)}
+.tiles .ic{grid-row:span 2;font-size:26px}
+.tiles b{font-size:17px}
+.tiles span.d{font-size:14px;color:var(--mut);line-height:1.35}
+@media(max-width:560px){.tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles a{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px}.tiles .ic{grid-row:auto;font-size:22px}}
 .soon{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
 .soon ul{list-style:none;margin:0;padding:0}
 .soon li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
 </style>
 <section class="view" id="v-next" aria-labelledby="h-next">
   <div class="wrap">
-    <h2 id="h-next" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">השיעור הבא</h2>
+    <h2 id="h-next" class="sr">השיעור הבא</h2>
     <div class="hero">
       <div class="hero-main" id="heroMain"></div>
       <div class="hero-side">
@@ -120,6 +140,18 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
       <div><h3>חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
       <div><h3>קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
     </div>
+    <section class="tiles" aria-labelledby="h-tiles">
+      <h3 id="h-tiles">מה יש באתר</h3>
+      <ul>
+        <li><a href="#updates"><span class="ic" aria-hidden="true">📣</span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
+        <li><a href="#week"><span class="ic" aria-hidden="true">📅</span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
+        <li><a href="#schedule"><span class="ic" aria-hidden="true">🗓️</span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
+        <li><a href="#courses"><span class="ic" aria-hidden="true">📚</span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
+        <li><a href="#exams"><span class="ic" aria-hidden="true">📝</span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
+        <li><a href="#summaries"><span class="ic" aria-hidden="true">📄</span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
+        <li><a href="#contacts"><span class="ic" aria-hidden="true">☎️</span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
+      </ul>
+    </section>
   </div>
 </section>
 
@@ -142,6 +174,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <section class="view" id="v-updates" aria-labelledby="h-updates">
   <div class="wrap">
     <h2 id="h-updates">עדכונים מהמזכירות והמרצים</h2>
+    <p class="intro">הודעות מהמזכירות ומהמרצים שמגיעות במייל מופיעות כאן אוטומטית. אפשר לסנן לפי קורס או לחפש מילה.</p>
     <p class="feedstate" id="updState"></p>
     <div class="filters">
       <label>קורס<select id="uCourse"><option value="">כל העדכונים</option></select></label>
@@ -154,26 +187,27 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <!-- ===== השבוע ===== -->
 <style>
 .weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
-.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:700;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);font-weight:700;cursor:pointer}
 .btn:hover{background:var(--ink);color:var(--bg)}
 .btn.ghost{border-color:var(--line)}
 .weekbar .range{font-size:22px;font-weight:800;margin-inline:6px}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px}
-.day{border-top:4px solid var(--ink);padding-top:12px;margin-bottom:28px}
-.day.today{border-top-color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.day.today{border:2px solid var(--red)}
+.day .slot:last-child{border-bottom:0}
 .day header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .day header b{font-size:22px;font-weight:900}
 .slot{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .slot .num{font-weight:800;font-size:15px;padding-top:2px}
 .slot .c{font-weight:800;font-size:17px;line-height:1.3}
 .slot .k{font-size:14px;color:var(--mut)}
-.slot.past{opacity:.5}
+.slot.past,.slot.past .k{color:var(--mut)}
 .slot.now .num{color:var(--red-ink)}
-.holi{padding:16px;background:var(--soft);font-weight:800;border-inline-start:6px solid var(--red)}
+.holi{padding:16px;border-radius:10px;background:var(--soft);font-weight:800;border-inline-start:6px solid var(--red)}
 </style>
 <section class="view" id="v-week" aria-labelledby="h-week">
   <div class="wrap">
     <h2 id="h-week">השבוע</h2>
+    <p class="intro">כל המפגשים של השבוע, לפי ימים. היום מסומן באדום, ומה שכבר עבר מופיע באפור.</p>
     <div class="weekbar">
       <button class="btn ghost" id="wkPrev" aria-label="שבוע קודם">→ הקודם</button>
       <button class="btn" id="wkNow">השבוע</button>
@@ -188,7 +222,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
-select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--bg);border-radius:0}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--bg);border-radius:10px}
 select:focus,input:focus{border-color:var(--ink)}
 .tog{display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:44px;font-size:15px!important;color:var(--ink)!important}
 .tog input{width:20px;height:20px;accent-color:var(--red)}
@@ -196,7 +230,7 @@ select:focus,input:focus{border-color:var(--ink)}
 .drow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.drow{grid-template-columns:minmax(0,1fr);gap:6px}}
 .drow .dd b{font-size:20px;font-weight:900;display:block;line-height:1.1}
-.drow.past{opacity:.5}
+.drow.past,.drow.past .lbl{color:var(--mut)}
 .drow.today .dd b{color:var(--red-ink)}
 .drow ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .drow li{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px}
@@ -207,6 +241,7 @@ select:focus,input:focus{border-color:var(--ink)}
 <section class="view" id="v-schedule" aria-labelledby="h-schedule">
   <div class="wrap">
     <h2 id="h-schedule">לוח מפגשים מלא</h2>
+    <p class="intro">כל המפגשים של השנה לפי תאריך. אפשר לסנן לפי קורס או תקופה.</p>
     <div class="filters">
       <label>קורס<select id="fCourse"><option value="">כל הקורסים</option></select></label>
       <label>תקופה<select id="fPeriod"><option value="">כל השנה</option></select></label>
@@ -219,14 +254,13 @@ select:focus,input:focus{border-color:var(--ink)}
 
 <!-- ===== קורסים ===== -->
 <style>
-.groupbox{background:var(--soft);padding:18px 20px;margin-bottom:28px;border-inline-start:6px solid var(--red)}
+.groupbox{background:var(--soft);border-radius:14px;padding:18px 20px;margin-bottom:28px;border-inline-start:6px solid var(--red)}
 .groupbox .g{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}
-.card{border-top:4px solid var(--ink);padding:14px 0 22px}
-.card.over{border-top-color:var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card.over{background:var(--bg)}
 .card h3{font-size:22px;line-height:1.2;margin-bottom:6px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.bar{height:8px;background:var(--line);margin:4px 0 4px}
+.bar{height:8px;background:var(--line);margin:4px 0;border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--red)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0;font-size:15px}
 .facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
@@ -237,16 +271,17 @@ select:focus,input:focus{border-color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .links a{font-weight:700;font-size:14px}
 .missing{color:var(--mut);font-weight:400;font-style:normal}
-.gpick{background:var(--soft);padding:10px 12px;margin:10px 0 4px;border-inline-start:4px solid var(--red)}
+.gpick{background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0 4px;border-inline-start:4px solid var(--red)}
 .gpick .lbl{display:block;margin-bottom:6px}
 .gpick .opts{display:flex;flex-wrap:wrap;gap:6px}
-.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
+.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
 .gpick input{accent-color:var(--red);margin:0}
 .gpick label:has(input:checked){border-color:var(--ink)}
 </style>
 <section class="view" id="v-courses" aria-labelledby="h-courses">
   <div class="wrap">
     <h2 id="h-courses">הקורסים שלנו</h2>
+    <p class="intro">כרטיס לכל קורס: מרצה, מפגש הבא, מרכיבי הציון וקישורים. בקורס עם כמה קבוצות, בחרו את הקבוצה שלכם ותראו רק את המפגשים שלה.</p>
     <div id="groupBox"></div>
     <div class="cgrid" id="courseGrid"></div>
   </div>
@@ -258,12 +293,13 @@ select:focus,input:focus{border-color:var(--ink)}
 @media(max-width:560px){.ex{grid-template-columns:5.6em minmax(0,1fr)}.ex .left{grid-column:2}}
 .ex .date b{display:block;font-size:30px;font-weight:900;line-height:1}
 .ex .c{font-size:18px;font-weight:800}
-.ex.past{opacity:.5}
+.ex.past{color:var(--mut)}
 .ex.urgent .date b{color:var(--red-ink)}
 </style>
 <section class="view" id="v-exams" aria-labelledby="h-exams">
   <div class="wrap">
     <h2 id="h-exams">מבחנים, בחנים ומטלות</h2>
+    <p class="intro">כל המבחנים, הבחנים וההגשות לפי סדר התאריכים. מה שקורה בשבוע הקרוב מסומן באדום.</p>
     <div id="examList"></div>
   </div>
 </section>
@@ -274,7 +310,8 @@ select:focus,input:focus{border-color:var(--ink)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.red:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.sgroup{border-top:4px solid var(--ink);padding-top:10px;margin-bottom:26px}
+.sgroup{margin-bottom:16px}
+.sgroup .file:last-child{border-bottom:0}
 .sgroup header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sgroup header h3{margin:0}
 .sgroup header a{font-size:14px;font-weight:700;color:var(--red-ink)}
@@ -286,6 +323,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="view" id="v-summaries" aria-labelledby="h-summaries">
   <div class="wrap">
     <h2 id="h-summaries">סיכומים וחומרים</h2>
+    <p class="intro">סיכומים וחומרים מהסטודנטים, לפי קורס. יש לכם סיכום? לחצו על "העלאת סיכום" ושמרו אותו בתיקייה של הקורס.</p>
     <p class="feedstate" id="sumState"></p>
     <div class="sumbar">
       <div class="filters" style="margin:0">
@@ -300,12 +338,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 <!-- ===== מרצים וקשר ===== -->
 <style>
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
-.person{border-top:4px solid var(--ink);padding:14px 0 22px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .person b{font-size:19px;display:block}
 .person .r{color:var(--mut);font-size:14px;margin-bottom:8px}
 .person p{margin:2px 0}
-.copy{border:0;background:none;padding:0 4px;cursor:pointer;font-size:13px;color:var(--red-ink);font-weight:700;min-height:32px}
+.copy{border:1.5px solid currentColor;border-radius:999px;background:none;padding:0 10px;margin-inline-start:4px;cursor:pointer;font-size:13px;color:var(--red-ink);font-weight:700;min-height:32px}
 .linklist{list-style:none;padding:0;margin:0;display:grid;gap:0}
 .linklist a{display:flex;min-height:48px;align-items:center;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
 .linklist a:hover{color:var(--red-ink)}
@@ -313,6 +350,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="view" id="v-contacts" aria-labelledby="h-contacts">
   <div class="wrap">
     <h2 id="h-contacts">מרצים ואנשי קשר</h2>
+    <p class="intro">מיילים וטלפונים של המרצים והמזכירות. הכפתור "העתקה" מעתיק את הפרטים.</p>
     <div class="pgrid" id="people"></div>
     <h3 style="margin-top:28px">קישורים שימושיים</h3>
     <ul class="linklist" id="links"></ul>
@@ -379,7 +417,7 @@ function renderNext(){
     if (ms === 0) { renderNext(); return; }
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
     const el = $('count'); if (!el) return;
-    el.innerHTML = (cur ? '<div><span>מסתיים בעוד</span></div>' : '') + (d ? `<div><b class="num">${d}</b><span>ימים</span></div>` : '') + `<div><b class="num">${h}</b><span>שעות</span></div><div><b class="num">${m}</b><span>דקות</span></div>`;
+    el.innerHTML = `<div class="cl">${cur ? 'מסתיים בעוד' : 'מתחיל בעוד'}</div>` + (d ? `<div><b class="num">${d}</b><span>ימים</span></div>` : '') + `<div><b class="num">${h}</b><span>שעות</span></div><div><b class="num">${m}</b><span>דקות</span></div>`;
   };
   tick(); timer = setInterval(tick, 20000);
 
@@ -402,7 +440,7 @@ function renderWeek(){
     const d = new Date(st); d.setDate(st.getDate() + i); const k = key(d);
     const ss = list.filter(s => s.date === k), hol = S.holidays.find(h => h.date === k);
     if (!ss.length && !hol) continue;
-    out.push(`<div class="day ${k === tk ? 'today' : ''}"><header><b>יום ${DAYS[i]}</b><span class="num lbl">${short(k)}</span></header>
+    out.push(`<div class="day panel ${k === tk ? 'today' : ''}"><header><b>יום ${DAYS[i]}</b><span class="num lbl">${short(k)}</span></header>
       ${hol && !hol.classes ? `<div class="holi">${esc(hol.name)} · אין לימודים</div>` : ''}
       ${hol && hol.classes ? `<p class="lbl">${esc(hol.name)}</p>` : ''}
       ${ss.map(s => `<div class="slot ${s.to <= now ? 'past' : s.from <= now ? 'now' : ''}"><span class="num">${s.start}–${s.end}</span><div><div class="c">${esc(s.course)}</div><div class="k">${esc(kindTxt(s))}</div></div></div>`).join('')}
@@ -452,7 +490,7 @@ function renderCourses(){
     const ex = EXAMS.filter(e => e.course === c.name && (!e.group || !myGroups[c.name] || myGroups[c.name] === e.group));
     const hasG = !!(c.groups && c.groups.length);
     const pick = hasG ? `<div class="gpick" role="radiogroup" aria-label="הקבוצה שלי ב${esc(c.name)}"><span class="lbl">באיזו קבוצה אתם?</span><div class="opts">${c.groups.map(x => `<label><input type="radio" name="gp-${esc(c.name)}" data-course="${esc(c.name)}" value="${esc(x.id)}" ${myGroups[c.name] === x.id ? 'checked' : ''}>${esc(x.lecturer ? x.lecturer.name : x.name)}</label>`).join('')}</div></div>` : '';
-    return `<article class="card ${next ? '' : 'over'}">
+    return `<article class="card panel ${next ? '' : 'over'}">
       <h3>${esc(c.name)}</h3>
       <div class="meta">${periods.map(p => `<span class="tag">${esc(p)}</span>`).join('')}${c.note ? `<span class="tag red">${esc(c.note)}</span>` : ''}${!next ? '<span class="tag fill">הסתיים</span>' : ''}</div>
       ${pick}
@@ -504,12 +542,12 @@ function renderContacts(){
   const ppl = [...byName.values()].map(e => person(e.l, e.roles.join(' · ')));
   CONTACTS.forEach(c => ppl.push(`<b>${esc(c.name)}</b><div class="r">${esc(c.role)}</div>${c.phone ? `<p class="num" style="text-align:right">${esc(c.phone)}${c.phone2 ? ' / ' + esc(c.phone2) : ''} <button class="copy" data-copy="${esc(c.phone)}">העתקה</button></p>` : ''}${c.url ? `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">טופס יצירת קשר ↗</a></p>` : ''}`));
   const missing = COURSES.filter(c => !c.lecturer && !(c.groups || []).some(g => g.lecturer)).length;
-  $('people').innerHTML = ppl.map(p => `<div class="person">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty" style="margin-top:4px">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
+  $('people').innerHTML = ppl.map(p => `<div class="person panel">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
   $('links').innerHTML = LINKS.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join('');
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'הועתק'; } catch (err) { b.textContent = 'לא הועתק'; }
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'הועתק'; $('live').textContent = 'הועתק: ' + b.dataset.copy; } catch (err) { b.textContent = 'לא הועתק'; }
   setTimeout(() => { b.textContent = 'העתקה'; }, 1500);
 });
 
@@ -592,7 +630,7 @@ function renderSummaries(){
   const q = $('sSearch').value.trim(), all = files().filter(f => (!c || f.course === c) && (!q || f.name.includes(q)));
   const by = {}; all.forEach(f => (by[f.course || 'כללי'] ||= []).push(f));
   const order = [...COURSES.map(x => x.name), 'כללי', ...Object.keys(by)].filter((n, i, a) => by[n] && a.indexOf(n) === i);
-  $('sumList').innerHTML = order.map(n => `<section class="sgroup"><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` · <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
+  $('sumList').innerHTML = order.map(n => `<section class="sgroup panel"><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` · <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
     ${by[n].map(f => { const t = fileType(f), dm = t.base.match(/^(\d{4}-\d{2}-\d{2})[\s_–-]+(.+)$/), title = dm ? dm[2] : t.base; return `<div class="file"><span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(title)}</a>${t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}${f.desc ? `<span class="fdesc">${esc(f.desc)}</span>` : ''}</span><span class="lbl num">${dm ? 'שיעור ' : ''}${full(dm ? dm[1] : isoKey(f.date))}</span></div>`; }).join('')}</section>`).join('')
     || `<div class="empty">${files().length ? 'אין קבצים שמתאימים לסינון.' : feedState === 'loading' ? 'טוען…' : '<b>עדיין אין סיכומים.</b><br>יש לכם סיכום מהוואטסאפ? לחצו על "העלאת סיכום" ושמרו אותו בתיקייה של הקורס.'}</div>`;
 }
@@ -615,8 +653,9 @@ function route(){
   document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   if (v === 'updates') markSeen();
 }
+function focusView(){ const h = document.querySelector('#v-' + curView + ' h2'); if (h) { h.tabIndex = -1; h.focus(); } }
 function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => { route(); focusView(); });
 fillCourseSelects(); initSeen();
 route(); renderEverything(); loadFeed();
 setInterval(() => { renderWeek(); }, 300000);
