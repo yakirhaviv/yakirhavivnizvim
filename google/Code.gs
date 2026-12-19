@@ -112,5 +112,17 @@ function setup() {
   if (d.updates[0]) console.log(JSON.stringify(d.updates[0], null, 2));
 }
 
+// הרצה ידנית פעם אחת: יוצר בתיקיית הסיכומים תת-תיקייה לכל קורס (מדלג על קיימות)
+const COURSE_NAMES = ["מבוא לפסיכולוגיה","פסיכולוגיה חברתית","תאוריות בקרימינולוגיה","הפרעות קשב וריכוז","כתיבה מדעית","פרופילאות פלילית","סטטיסטיקה א'","סיפורי המקרא ומה שקרה","בינה מלאכותית ואוריינות אקדמית","אכיפת החוק","תקשורת שכנועית","אלימות כנגד נשים","סטטיסטיקה ב'","פרקים נבחרים"];
+function createCourseFolders() {
+  const root = DriveApp.getFolderById(CONFIG.SUMMARIES_FOLDER_ID);
+  let made = 0;
+  COURSE_NAMES.forEach(name => {
+    if (!root.getFoldersByName(name).hasNext()) { root.createFolder(name); made++; }
+  });
+  CacheService.getScriptCache().remove('feed');
+  console.log('נוצרו ' + made + ' תיקיות, ' + (COURSE_NAMES.length - made) + ' כבר היו קיימות');
+}
+
 // מנקה את הזיכרון: אפשר להריץ אחרי שינוי, כדי שהאתר יתעדכן מיד
 function clearCache() { CacheService.getScriptCache().remove('feed'); }
