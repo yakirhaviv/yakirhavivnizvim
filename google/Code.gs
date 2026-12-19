@@ -15,7 +15,7 @@ const CONFIG = {
   // כמה תווים מגוף המייל להציג (התחלת ההודעה בלבד)
   MAX_TEXT: 1200,
   // מזהה תיקיית הסיכומים ב-Drive (החלק שאחרי folders/ בכתובת התיקייה)
-  SUMMARIES_FOLDER_ID: '',
+  SUMMARIES_FOLDER_ID: '1TIV3R3KDM0QxaQUjo9fQ-df7w7beS5Cn',
   // כמה דקות לשמור את התשובה בזיכרון לפני שקוראים שוב את Gmail ו-Drive
   CACHE_MINUTES: 10,
 };
