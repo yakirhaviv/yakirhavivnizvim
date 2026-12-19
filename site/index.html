@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניצבים כ"ה - לוח התואר</title>
+<meta name="claude:search" content="אתר לא רשמי לסטודנטים בתוכנית ניצבים בבר-אילן, שנה א' תשפ&quot;ז. מציג את השיעור הבא עם ספירה לאחור, לוח שבועי, לוח מפגשים מלא עם סינון לפי קורס, כרטיסי קורסים, מבחנים ומטלות ופרטי קשר. עיצוב לוח זמנים נקי בשחור, לבן ואדום, מימין לשמאל ומותאם לטלפון.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0a0a0a,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;--red-ink:light-dark(#c10024,#ff4d6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:10px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:14px}
+header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+header .src{font-size:13px;color:var(--mut);text-align:end}
+nav{border-block:1px solid var(--line);background:var(--bg);position:relative;z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
+nav a:hover{color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>ניצבים כ"ה · שנה א'</h1>
+      <p>קרימינולוגיה, פסיכולוגיה וביטחון · בר-אילן · תשפ"ז</p>
+    </div>
+    <div class="src">אתר לא רשמי של הסטודנטים · <span id="srcLine"></span></div>
+  </div>
+</header>
+<nav aria-label="ניווט ראשי"><div class="wrap" id="nav">
+  <a href="#next">הבא בתור</a>
+  <a href="#week">השבוע</a>
+  <a href="#schedule">לוח מלא</a>
+  <a href="#courses">קורסים</a>
+  <a href="#exams">מבחנים ומטלות</a>
+  <a href="#contacts">מרצים וקשר</a>
+</div></nav>
+
+<main id="main">
+
+<style>
+section.view{display:none;padding:28px 0 56px}
+section.view.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:900}
+h3{font-size:19px;margin:0 0 10px;font-weight:800}
+.lbl{font-size:13px;color:var(--mut);font-weight:500}
+.empty{border:2px dashed var(--line);padding:22px;color:var(--mut);background:var(--soft)}
+.empty b{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border:1.5px solid currentColor;line-height:1.5}
+.tag.red{color:var(--red-ink)}
+.tag.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+
+<!-- ===== הבא בתור ===== -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border-top:4px solid var(--ink)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero-main{padding:22px 0 26px;padding-inline-end:28px}
+@media(min-width:761px){.hero-main{border-inline-end:1px solid var(--line)}}
+.status{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--red-ink)}
+.status i{width:12px;height:12px;background:var(--red);display:inline-block}
+.status.live i{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.big-course{font-size:clamp(36px,6.4vw,68px);line-height:1.02;font-weight:900;margin:12px 0 6px;letter-spacing:-.015em}
+.big-kind{font-size:20px;font-weight:700;color:var(--mut)}
+.when{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:20px}
+.when .t{font-size:clamp(44px,8vw,84px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.when .d{font-size:20px;font-weight:700}
+.count{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
+.count div{min-width:64px}
+.count b{display:block;font-size:34px;font-weight:900;line-height:1}
+.count span{font-size:13px;color:var(--mut)}
+.hero-side{padding:22px 0 26px;padding-inline-start:28px}
+@media(max-width:760px){.hero-side{padding-inline-start:0;border-top:1px solid var(--line)}}
+.day-list{list-style:none;margin:0;padding:0}
+.day-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.day-list li.cur{font-weight:800}
+.day-list li.cur .num{color:var(--red-ink)}
+.day-list li.done{color:var(--mut);text-decoration:line-through}
+.day-list .num{font-weight:700;font-size:15px}
+.soon{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.soon ul{list-style:none;margin:0;padding:0}
+.soon li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+</style>
+<section class="view" id="v-next" aria-labelledby="h-next">
+  <div class="wrap">
+    <h2 id="h-next" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">השיעור הבא</h2>
+    <div class="hero">
+      <div class="hero-main" id="heroMain"></div>
+      <div class="hero-side">
+        <h3 id="sideTitle">באותו יום</h3>
+        <ul class="day-list" id="sideList"></ul>
+      </div>
+    </div>
+    <div class="soon">
+      <div><h3>מבחנים ומטלות קרובים</h3><ul id="soonExams"></ul></div>
+      <div><h3>חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
+      <div><h3>קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== השבוע ===== -->
+<style>
+.weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.ghost{border-color:var(--line)}
+.weekbar .range{font-size:22px;font-weight:800;margin-inline:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px}
+.day{border-top:4px solid var(--ink);padding-top:12px;margin-bottom:28px}
+.day.today{border-top-color:var(--red)}
+.day header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.day header b{font-size:22px;font-weight:900}
+.slot{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot .num{font-weight:800;font-size:15px;padding-top:2px}
+.slot .c{font-weight:800;font-size:17px;line-height:1.3}
+.slot .k{font-size:14px;color:var(--mut)}
+.slot.past{opacity:.5}
+.slot.now .num{color:var(--red-ink)}
+.holi{padding:16px;background:var(--soft);font-weight:800;border-inline-start:6px solid var(--red)}
+</style>
+<section class="view" id="v-week" aria-labelledby="h-week">
+  <div class="wrap">
+    <h2 id="h-week">השבוע</h2>
+    <div class="weekbar">
+      <button class="btn ghost" id="wkPrev" aria-label="שבוע קודם">→ הקודם</button>
+      <button class="btn" id="wkNow">השבוע</button>
+      <button class="btn ghost" id="wkNext" aria-label="שבוע הבא">הבא ←</button>
+      <span class="range num" id="wkRange"></span>
+    </div>
+    <div class="days" id="wkDays"></div>
+  </div>
+</section>
+
+<!-- ===== לוח מלא ===== -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--bg);border-radius:0}
+select:focus,input:focus{border-color:var(--ink)}
+.tog{display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:44px;font-size:15px!important;color:var(--ink)!important}
+.tog input{width:20px;height:20px;accent-color:var(--red)}
+.period{margin:30px 0 6px;font-size:24px;font-weight:900;border-top:4px solid var(--ink);padding-top:10px}
+.drow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.drow{grid-template-columns:minmax(0,1fr);gap:6px}}
+.drow .dd b{font-size:20px;font-weight:900;display:block;line-height:1.1}
+.drow.past{opacity:.5}
+.drow.today .dd b{color:var(--red-ink)}
+.drow ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.drow li{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px}
+.drow li .num{font-weight:700;color:var(--mut)}
+.drow li .c{font-weight:700}
+.count-line{color:var(--mut);font-size:14px;margin:-8px 0 8px}
+</style>
+<section class="view" id="v-schedule" aria-labelledby="h-schedule">
+  <div class="wrap">
+    <h2 id="h-schedule">לוח מפגשים מלא</h2>
+    <div class="filters">
+      <label>קורס<select id="fCourse"><option value="">כל הקורסים</option></select></label>
+      <label>תקופה<select id="fPeriod"><option value="">כל השנה</option></select></label>
+      <label class="tog"><input type="checkbox" id="fPast"> להציג גם מפגשים שעברו</label>
+    </div>
+    <p class="count-line" id="fCount"></p>
+    <div id="allList"></div>
+  </div>
+</section>
+
+<!-- ===== קורסים ===== -->
+<style>
+.groupbox{background:var(--soft);padding:18px 20px;margin-bottom:28px;border-inline-start:6px solid var(--red)}
+.groupbox .g{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}
+.card{border-top:4px solid var(--ink);padding:14px 0 22px}
+.card.over{border-top-color:var(--line)}
+.card h3{font-size:22px;line-height:1.2;margin-bottom:6px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.bar{height:8px;background:var(--line);margin:4px 0 4px}
+.bar i{display:block;height:100%;background:var(--red)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0;font-size:15px}
+.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
+.card details{margin-top:8px}
+.card summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--red-ink)}
+.card details ol{margin:0;padding-inline-start:22px;font-size:14px;columns:2;column-gap:20px}
+.card details li.past{color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links a{font-weight:700;font-size:14px}
+.missing{color:var(--mut);font-weight:400;font-style:normal}
+</style>
+<section class="view" id="v-courses" aria-labelledby="h-courses">
+  <div class="wrap">
+    <h2 id="h-courses">הקורסים שלנו</h2>
+    <div id="groupBox"></div>
+    <div class="cgrid" id="courseGrid"></div>
+  </div>
+</section>
+
+<!-- ===== מבחנים ומטלות ===== -->
+<style>
+.ex{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:560px){.ex{grid-template-columns:5.6em minmax(0,1fr)}.ex .left{grid-column:2}}
+.ex .date b{display:block;font-size:30px;font-weight:900;line-height:1}
+.ex .c{font-size:18px;font-weight:800}
+.ex.past{opacity:.5}
+.ex.urgent .date b{color:var(--red-ink)}
+</style>
+<section class="view" id="v-exams" aria-labelledby="h-exams">
+  <div class="wrap">
+    <h2 id="h-exams">מבחנים, בחנים ומטלות</h2>
+    <div id="examList"></div>
+  </div>
+</section>
+
+<!-- ===== מרצים וקשר ===== -->
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
+.person{border-top:4px solid var(--ink);padding:14px 0 22px}
+.person b{font-size:19px;display:block}
+.person .r{color:var(--mut);font-size:14px;margin-bottom:8px}
+.person p{margin:2px 0}
+.copy{border:0;background:none;padding:0 4px;cursor:pointer;font-size:13px;color:var(--red-ink);font-weight:700;min-height:32px}
+.linklist{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.linklist a{display:flex;min-height:48px;align-items:center;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
+.linklist a:hover{color:var(--red-ink)}
+</style>
+<section class="view" id="v-contacts" aria-labelledby="h-contacts">
+  <div class="wrap">
+    <h2 id="h-contacts">מרצים ואנשי קשר</h2>
+    <div class="pgrid" id="people"></div>
+    <h3 style="margin-top:28px">קישורים שימושיים</h3>
+    <ul class="linklist" id="links"></ul>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:10px solid var(--ink);padding:18px 0 40px;color:var(--mut);font-size:13px}
+</style>
+<footer><div class="wrap">
+  האתר אינו רשמי. המקור המחייב הוא <a href="https://mzb.biu.ac.il/node/5754">לוח הזמנים באתר המדור</a> ומערכת למידה. מצאתם טעות? עדכנו את מנהל האתר.
+</div></footer>
+
+<script src="data/schedule.js"></script>
+<script src="data/courses.js"></script>
+<script>
+{
+const S = window.SCHEDULE || {sessions:[],holidays:[]};
+const COURSES = window.COURSES || [], EXAMS = window.ASSESSMENTS || [], CONTACTS = window.CONTACTS || [], LINKS = window.LINKS || [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const pd = (d, t='00:00') => { const [y,m,dd] = d.split('-').map(Number), [h,mi] = t.split(':').map(Number); return new Date(y,m-1,dd,h,mi); };
+const key = dt => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const short = d => { const x = pd(d); return `${x.getDate()}.${x.getMonth()+1}`; };
+const full = d => { const x = pd(d); return `${x.getDate()}.${x.getMonth()+1}.${String(x.getFullYear()).slice(2)}`; };
+const dayName = d => 'יום ' + DAYS[pd(d).getDay()];
+
+// --- groups (per viewer) ---
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} } };
+let myGroups = store.get('nz-groups') || {};
+const courseBy = Object.fromEntries(COURSES.map(c => [c.name, c]));
+const groupOf = name => { const c = courseBy[name]; if (!c || !c.groups || !c.groups.length) return null; return c.groups.find(g => g.id === myGroups[name]) || null; };
+const visible = s => !s.group || !myGroups[s.course] || myGroups[s.course] === s.group;
+
+const sessions = S.sessions.map(s => ({...s, from: pd(s.date, s.start), to: pd(s.date, s.end)}));
+const mine = () => sessions.filter(visible);
+const kindTxt = s => [s.kind, s.meeting ? `מפגש ${s.meeting}` : '', s.online ? 'זום' : '', s.last ? 'מפגש אחרון' : ''].filter(Boolean).join(' · ');
+$('srcLine').textContent = `לוח הזמנים עודכן במדור ${full(S.sourceUpdated || '2026-10-15')}`;
+
+// --- next ---
+let timer;
+function renderNext(){
+  const now = new Date(), list = mine();
+  const cur = list.find(s => s.from <= now && s.to > now);
+  const nxt = cur || list.find(s => s.from > now);
+  const hm = $('heroMain');
+  if (!nxt) { hm.innerHTML = '<p class="status"><i></i>שנת הלימודים הסתיימה</p><div class="big-course">בהצלחה!</div>'; $('sideList').innerHTML=''; return; }
+  const g = groupOf(nxt.course);
+  hm.innerHTML = `
+    <p class="status ${cur ? 'live' : ''}"><i></i>${cur ? 'מתקיים עכשיו' : 'השיעור הבא'}</p>
+    <div class="big-course">${esc(nxt.course)}</div>
+    <div class="big-kind">${esc(kindTxt(nxt) || nxt.period)}${g ? ' · ' + esc(g.name) : ''}</div>
+    <div class="when"><span class="t num">${nxt.start}–${nxt.end}</span><span class="d">${dayName(nxt.date)}, <span class="num">${full(nxt.date)}</span></span></div>
+    <div class="count" id="count"></div>`;
+  const day = list.filter(s => s.date === nxt.date);
+  $('sideTitle').textContent = cur || nxt.date === key(now) ? 'היום' : `${dayName(nxt.date)} ${short(nxt.date)}`;
+  $('sideList').innerHTML = day.map(s => `<li class="${s === nxt ? 'cur' : s.to <= now ? 'done' : ''}"><span class="num">${s.start}–${s.end}</span><span>${esc(s.course)}${s.kind ? ' <span class="lbl">' + esc(s.kind) + '</span>' : ''}</span></li>`).join('');
+  clearInterval(timer);
+  const tick = () => {
+    const t = new Date(), target = cur ? nxt.to : nxt.from; let ms = Math.max(0, target - t);
+    if (ms === 0) { renderNext(); return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    const el = $('count'); if (!el) return;
+    el.innerHTML = (cur ? '<div><span>מסתיים בעוד</span></div>' : '') + (d ? `<div><b class="num">${d}</b><span>ימים</span></div>` : '') + `<div><b class="num">${h}</b><span>שעות</span></div><div><b class="num">${m}</b><span>דקות</span></div>`;
+  };
+  tick(); timer = setInterval(tick, 20000);
+
+  const today = key(now);
+  const ex = EXAMS.filter(e => e.date >= today && (!e.group || !myGroups[e.course] || myGroups[e.course] === e.group)).sort((a,b) => (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))).slice(0,4);
+  $('soonExams').innerHTML = ex.length ? ex.map(e => `<li><span><b>${esc(e.type)}</b> · ${esc(e.course)}</span><span class="num">${short(e.date)}</span></li>`).join('') : '<li class="lbl">עדיין לא הוזנו מועדים</li>';
+  $('soonHol').innerHTML = S.holidays.filter(h => h.date >= today).slice(0,4).map(h => `<li><span>${esc(h.name)}${h.classes ? ' <span class="lbl">(יש לימודים)</span>' : ''}</span><span class="num">${short(h.date)}</span></li>`).join('') || '<li class="lbl">אין</li>';
+  const ends = {}; list.forEach(s => { ends[s.course] = s; });
+  $('soonEnd').innerHTML = Object.values(ends).filter(s => s.from > now).sort((a,b) => a.from - b.from).slice(0,4).map(s => `<li><span>${esc(s.course)}</span><span class="num">${short(s.date)}</span></li>`).join('');
+}
+
+// --- week ---
+let wkOffset = 0;
+function weekStart(off){ const t = new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate() - t.getDay() + off * 7); return t; }
+function renderWeek(){
+  const st = weekStart(wkOffset), en = new Date(st); en.setDate(st.getDate() + 6);
+  $('wkRange').textContent = `${st.getDate()}.${st.getMonth()+1} – ${en.getDate()}.${en.getMonth()+1}.${en.getFullYear()}`;
+  const now = new Date(), tk = key(now), list = mine(), out = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(st); d.setDate(st.getDate() + i); const k = key(d);
+    const ss = list.filter(s => s.date === k), hol = S.holidays.find(h => h.date === k);
+    if (!ss.length && !hol) continue;
+    out.push(`<div class="day ${k === tk ? 'today' : ''}"><header><b>יום ${DAYS[i]}</b><span class="num lbl">${short(k)}</span></header>
+      ${hol && !hol.classes ? `<div class="holi">${esc(hol.name)} · אין לימודים</div>` : ''}
+      ${hol && hol.classes ? `<p class="lbl">${esc(hol.name)}</p>` : ''}
+      ${ss.map(s => `<div class="slot ${s.to <= now ? 'past' : s.from <= now ? 'now' : ''}"><span class="num">${s.start}–${s.end}</span><div><div class="c">${esc(s.course)}</div><div class="k">${esc(kindTxt(s))}</div></div></div>`).join('')}
+    </div>`);
+  }
+  $('wkDays').innerHTML = out.join('') || '<div class="empty">אין מפגשים בשבוע הזה.</div>';
+}
+$('wkPrev').onclick = () => { wkOffset--; renderWeek(); };
+$('wkNext').onclick = () => { wkOffset++; renderWeek(); };
+$('wkNow').onclick = () => { wkOffset = 0; renderWeek(); };
+
+// --- full schedule ---
+const names = [...new Set(sessions.map(s => s.course))];
+$('fCourse').innerHTML += names.map(n => `<option>${esc(n)}</option>`).join('');
+$('fPeriod').innerHTML += [...new Set(sessions.map(s => s.period))].map(n => `<option>${esc(n)}</option>`).join('');
+let exportRows = [];
+function renderAll(){
+  const c = $('fCourse').value, p = $('fPeriod').value, past = $('fPast').checked, now = new Date(), tk = key(now);
+  const list = mine().filter(s => (!c || s.course === c) && (!p || s.period === p) && (past || s.to > now));
+  exportRows = list.map(s => ({'תאריך': full(s.date), 'יום': dayName(s.date), 'שעות': `${s.start}-${s.end}`, 'קורס': s.course, 'פרטים': kindTxt(s)}));
+  $('fCount').textContent = `${list.length} מפגשים`;
+  const byDate = {}; list.forEach(s => (byDate[s.date] ||= []).push(s));
+  let lastP = '', html = '';
+  Object.keys(byDate).sort().forEach(d => {
+    const ss = byDate[d];
+    if (ss[0].period !== lastP) { lastP = ss[0].period; html += `<div class="period">${esc(lastP)}</div>`; }
+    html += `<div class="drow ${d < tk ? 'past' : d === tk ? 'today' : ''}"><div class="dd"><b class="num">${full(d)}</b><span class="lbl">${dayName(d)}</span></div><ul>${ss.map(s => `<li><span class="num">${s.start}–${s.end}</span><span><span class="c">${esc(s.course)}</span>${kindTxt(s) ? ' <span class="lbl">' + esc(kindTxt(s)) + '</span>' : ''}</span></li>`).join('')}</ul></div>`;
+  });
+  $('allList').innerHTML = html || '<div class="empty">אין מפגשים לפי הסינון הזה.</div>';
+}
+['fCourse','fPeriod','fPast'].forEach(id => $(id).addEventListener('change', renderAll));
+addEventListener('claude:export', e => e.detail.setRows('#allList', exportRows));
+
+// --- courses ---
+const person = (l, role) => l ? `<b>${esc(l.name)}</b>${role ? `<div class="r">${esc(role)}</div>` : ''}${l.email ? `<p><a href="mailto:${esc(l.email)}">${esc(l.email)}</a> <button class="copy" data-copy="${esc(l.email)}">העתקה</button></p>` : ''}${l.phone ? `<p class="num" style="text-align:right">${esc(l.phone)} <button class="copy" data-copy="${esc(l.phone)}">העתקה</button></p>` : ''}${l.office ? `<p>${esc(l.office)}</p>` : ''}${l.hours ? `<p>שעות קבלה: ${esc(l.hours)}</p>` : ''}` : '';
+function renderCourses(){
+  const withGroups = COURSES.filter(c => c.groups && c.groups.length);
+  $('groupBox').innerHTML = withGroups.length ? `<div class="groupbox"><h3>הקבוצות שלי</h3><p class="lbl" style="margin:0">בחרו קבוצה בכל קורס - האתר יציג את המפגשים והפרטים של הקבוצה שלכם. הבחירה נשמרת רק במכשיר הזה.</p><div class="g">${withGroups.map((c,i) => `<label class="lbl" style="display:grid;gap:4px">${esc(c.name)}<select data-course="${esc(c.name)}" id="grp-${i}"><option value="">לא נבחרה</option>${c.groups.map(g => `<option value="${esc(g.id)}" ${myGroups[c.name] === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>`).join('')}</div></div>` : '';
+  const now = new Date(), list = mine();
+  $('courseGrid').innerHTML = COURSES.map(c => {
+    const ss = list.filter(s => s.course === c.name); if (!ss.length) return '';
+    const done = ss.filter(s => s.to <= now).length, next = ss.find(s => s.to > now), g = groupOf(c.name);
+    const periods = [...new Set(ss.map(s => s.period))], lec = (g && g.lecturer) || c.lecturer;
+    const links = [...(c.links || []), ...(g && g.zoom ? [{label: 'זום של הקבוצה', url: g.zoom}] : [])];
+    const ex = EXAMS.filter(e => e.course === c.name);
+    return `<article class="card ${next ? '' : 'over'}">
+      <h3>${esc(c.name)}</h3>
+      <div class="meta">${periods.map(p => `<span class="tag">${esc(p)}</span>`).join('')}${c.note ? `<span class="tag red">${esc(c.note)}</span>` : ''}${!next ? '<span class="tag fill">הסתיים</span>' : ''}</div>
+      <div class="lbl">${done} מתוך ${ss.length} מפגשים</div><div class="bar"><i style="width:${Math.round(done / ss.length * 100)}%"></i></div>
+      <dl class="facts">
+        <dt>מרצה</dt><dd>${lec ? esc(lec.name) : '<em class="missing">טרם הוזן</em>'}</dd>
+        ${lec && lec.email ? `<dt>מייל</dt><dd><a href="mailto:${esc(lec.email)}">${esc(lec.email)}</a></dd>` : ''}
+        ${g ? `<dt>קבוצה</dt><dd>${esc(g.name)}</dd>` : ''}
+        <dt>מפגש הבא</dt><dd>${next ? `${dayName(next.date)} <span class="num">${short(next.date)}</span>, <span class="num">${next.start}</span>` : '-'}</dd>
+        <dt>מפגש אחרון</dt><dd class="num" style="text-align:right">${full(ss[ss.length-1].date)}</dd>
+        ${ex.length ? `<dt>הערכה</dt><dd>${ex.map(e => `${esc(e.type)} <span class="num">${short(e.date)}</span>`).join(', ')}</dd>` : ''}
+      </dl>
+      ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
+      <details><summary>כל ${ss.length} המפגשים</summary><ol>${ss.map(s => `<li class="${s.to <= now ? 'past' : ''}"><span class="num">${full(s.date)}</span>${s.kind ? ' ' + esc(s.kind) : ''}</li>`).join('')}</ol></details>
+    </article>`;
+  }).join('');
+}
+document.addEventListener('change', e => {
+  const sel = e.target.closest('select[data-course]'); if (!sel) return;
+  myGroups[sel.dataset.course] = sel.value; store.set('nz-groups', myGroups); renderEverything();
+});
+
+// --- exams ---
+function renderExams(){
+  const tk = key(new Date());
+  const list = EXAMS.filter(e => !e.group || !myGroups[e.course] || myGroups[e.course] === e.group).sort((a,b) => (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  if (!list.length) { $('examList').innerHTML = `<div class="empty"><b>עדיין לא הוזנו מבחנים ומטלות.</b><br>ברגע שמועדי הבחינות, הבחנים ותאריכי ההגשה יפורסמו (בסילבוסים, בלמידה או מהמזכירות), הם יופיעו כאן לפי סדר התאריכים, עם סימון למה שקרוב.</div>`; return; }
+  const in7 = key(new Date(Date.now() + 7 * 864e5));
+  $('examList').innerHTML = list.map(e => `<div class="ex ${e.date < tk ? 'past' : e.date <= in7 ? 'urgent' : ''}">
+    <div class="date"><b class="num">${short(e.date)}</b><span class="lbl">${dayName(e.date)}</span></div>
+    <div><div class="c">${esc(e.course)}</div><div>${esc(e.title || '')}${e.time ? ` · <span class="num">${esc(e.time)}</span>` : ''}${e.place ? ` · ${esc(e.place)}` : ''}</div>${e.note ? `<div class="lbl">${esc(e.note)}</div>` : ''}</div>
+    <div class="left"><span class="tag ${e.type === 'מבחן' ? 'fill' : 'red'}">${esc(e.type)}</span></div></div>`).join('');
+}
+
+// --- contacts ---
+function renderContacts(){
+  const ppl = [];
+  COURSES.forEach(c => {
+    if (c.lecturer) ppl.push(person(c.lecturer, c.name));
+    (c.groups || []).forEach(g => g.lecturer && ppl.push(person(g.lecturer, `${c.name} · ${g.name}`)));
+  });
+  CONTACTS.forEach(c => ppl.push(`<b>${esc(c.name)}</b><div class="r">${esc(c.role)}</div>${c.phone ? `<p class="num" style="text-align:right">${esc(c.phone)}${c.phone2 ? ' / ' + esc(c.phone2) : ''} <button class="copy" data-copy="${esc(c.phone)}">העתקה</button></p>` : ''}${c.url ? `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">טופס יצירת קשר ↗</a></p>` : ''}`));
+  const missing = COURSES.filter(c => !c.lecturer && !(c.groups || []).some(g => g.lecturer)).length;
+  $('people').innerHTML = ppl.map(p => `<div class="person">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty" style="margin-top:4px">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
+  $('links').innerHTML = LINKS.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join('');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'הועתק'; } catch (err) { b.textContent = 'לא הועתק'; }
+  setTimeout(() => { b.textContent = 'העתקה'; }, 1500);
+});
+
+// --- routing ---
+const VIEWS = ['next','week','schedule','courses','exams','contacts'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'next';
+  VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+}
+function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); }
+addEventListener('hashchange', route);
+route(); renderEverything();
+setInterval(() => { renderWeek(); }, 300000);
+}
+</script>
+</body>
+</html>
