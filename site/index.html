@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#f5f5f3,#121214);--card:light-dark(#fff,#1c1c1f);--ink:light-dark(#18181b,#f2f2f0);--mut:light-dark(#5c5c63,#a3a3ab);--line:light-dark(#e4e4e0,#2e2e33);--soft:light-dark(#efefec,#25252a);--red:#e4002b;--red-ink:light-dark(#c10024,#ff5c77);--head:#141416;--r:12px;--r-sm:8px}
+:root{color-scheme:light;--bg:light-dark(#f5f5f3,#121214);--card:light-dark(#fff,#1c1c1f);--ink:light-dark(#18181b,#f2f2f0);--mut:light-dark(#5c5c63,#a3a3ab);--line:light-dark(#e4e4e0,#2e2e33);--soft:light-dark(#efefec,#25252a);--red:#e4002b;--red-ink:light-dark(#c10024,#ff5c77);--head:#141416;--r:12px;--r-sm:8px;--sh:light-dark(rgb(0 0 0 / .07),rgb(0 0 0 / 0))}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
@@ -20,6 +20,8 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .scroll{overflow-x:auto}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.red:focus-visible{outline-color:var(--ink)}
+:is(.btn,.copy,.tiles a,.gpick label):active{transform:translateY(1px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--r-sm);font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
@@ -28,27 +30,30 @@ h2:focus{outline:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-next" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-updates" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M18 6a7 7 0 0 1 0 12"/></symbol><symbol id="i-week" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-schedule" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></symbol><symbol id="i-courses" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol><symbol id="i-exams" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-summaries" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol><symbol id="i-contacts" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 3.13a4 4 0 0 1 0 7.75M22 21v-1a6 6 0 0 0-4-5.65"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol></svg>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <p class="sr" id="live" aria-live="polite"></p>
 
 <style>
 body>header{background:var(--head);color:#fff;border-bottom:4px solid var(--red)}
 body>header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:22px;padding-bottom:20px}
-body>header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
+body>header h1{margin:0;font-size:clamp(26px,5vw,44px);line-height:1.15;font-weight:800}
 body>header p{margin:6px 0 0;color:#fff;opacity:.9;font-size:15px}
 body>header .src{font-size:13px;color:#fff;opacity:.9;text-align:end;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
-.theme{min-height:40px;padding:0 14px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.theme:hover{background:rgba(255,255,255,.26)}
-nav{border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgb(0 0 0 / .06);position:relative;z-index:5}
-@media(min-width:900px){nav{position:sticky;top:0}}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;position:relative;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
-nav a[aria-current=page]{color:var(--red-ink);border-bottom-color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent)}
-nav a:hover{color:var(--ink)}
-.badge{margin-inline-start:6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:10px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.theme{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.theme .ico{width:16px;height:16px}
+.theme:focus-visible{outline-color:#fff}
+nav{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px var(--sh)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;position:relative;display:flex;align-items:center;gap:7px;min-height:52px;padding:0 12px;text-decoration:none;font-weight:700;font-size:15px;color:var(--mut);border-bottom:3px solid transparent;transition:color .15s,background-color .15s}
+nav a[aria-current=page]{color:var(--red-ink);border-bottom-color:var(--red)}
+nav a:active{background:var(--soft)}
+.badge{margin-inline-start:2px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:10px}
 .badge[hidden]{display:none}
-nav .ic{font-size:17px;line-height:1}
-@media(max-width:759px){nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 6px}nav a{flex-direction:column;justify-content:center;gap:3px;min-height:64px;padding:6px 2px;font-size:13px;line-height:1.15;text-align:center;border-bottom-width:3px}nav .ic{font-size:21px}.badge{position:absolute;top:4px;inset-inline-end:8px;margin:0}}
+@media(hover:hover){nav a:hover{color:var(--ink);background:var(--soft)}.theme:hover{background:rgba(255,255,255,.2)}}
+@media(max-width:759px){nav .wrap{padding:0 8px}nav a{min-height:48px;padding:0 11px}nav .ico{display:none}}
 </style>
 <header>
   <div class="wrap">
@@ -60,14 +65,14 @@ nav .ic{font-size:17px;line-height:1}
   </div>
 </header>
 <nav aria-label="ניווט ראשי"><div class="wrap" id="nav">
-  <a href="#next"><span class="ic" aria-hidden="true">⏰</span><span>הבא בתור</span></a>
-  <a href="#updates"><span class="ic" aria-hidden="true">📣</span><span>עדכונים</span><span class="badge num" id="newBadge" hidden></span></a>
-  <a href="#week"><span class="ic" aria-hidden="true">📅</span><span>השבוע</span></a>
-  <a href="#schedule"><span class="ic" aria-hidden="true">🗓️</span><span>לוח מלא</span></a>
-  <a href="#courses"><span class="ic" aria-hidden="true">📚</span><span>קורסים</span></a>
-  <a href="#exams"><span class="ic" aria-hidden="true">📝</span><span>מבחנים ומטלות</span></a>
-  <a href="#summaries"><span class="ic" aria-hidden="true">📄</span><span>סיכומים</span></a>
-  <a href="#contacts"><span class="ic" aria-hidden="true">☎️</span><span>מרצים וקשר</span></a>
+  <a href="#next"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg><span>הבא בתור</span></a>
+  <a href="#updates"><svg class="ico" aria-hidden="true"><use href="#i-updates"/></svg><span>עדכונים</span><span class="badge num" id="newBadge" hidden></span></a>
+  <a href="#week"><svg class="ico" aria-hidden="true"><use href="#i-week"/></svg><span>השבוע</span></a>
+  <a href="#schedule"><svg class="ico" aria-hidden="true"><use href="#i-schedule"/></svg><span>לוח מלא</span></a>
+  <a href="#courses"><svg class="ico" aria-hidden="true"><use href="#i-courses"/></svg><span>קורסים</span></a>
+  <a href="#exams"><svg class="ico" aria-hidden="true"><use href="#i-exams"/></svg><span>מבחנים ומטלות</span></a>
+  <a href="#summaries"><svg class="ico" aria-hidden="true"><use href="#i-summaries"/></svg><span>סיכומים</span></a>
+  <a href="#contacts"><svg class="ico" aria-hidden="true"><use href="#i-contacts"/></svg><span>מרצים וקשר</span></a>
 </div></nav>
 
 <main id="main">
@@ -75,23 +80,23 @@ nav .ic{font-size:17px;line-height:1}
 <style>
 section.view{display:none;padding:28px 0 56px}
 section.view.on{display:block}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 8px;font-weight:800}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--red));margin-inline-end:7px;vertical-align:1px;flex:none}
 .tag.cc{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
 .intro{margin:0 0 22px;max-width:62ch;color:var(--mut);font-size:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-h3{font-size:19px;margin:0 0 10px;font-weight:800}
-.lbl{font-size:14px;color:var(--mut);font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 2px var(--sh)}
+h3{font-size:20px;margin:0 0 10px;font-weight:800}
+.lbl{font-size:15px;color:var(--mut);font-weight:500}
 .empty{border:2px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--mut);background:var(--soft)}
 .empty b{color:var(--ink)}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid currentColor;line-height:1.5}
 .tag.red{color:var(--red-ink)}
 .tag.fill{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 
 <!-- ===== הבא בתור ===== -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 24px rgb(0 0 0 / .06)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 24px var(--sh)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero-main{padding:24px 26px 28px;background:color-mix(in srgb,var(--c,var(--red)) 11%,var(--card));border-top:6px solid var(--c,var(--red))}
 @media(min-width:761px){.hero-main{border-inline-end:1px solid var(--line)}}
@@ -99,15 +104,15 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .status i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
 .status.live i{animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.big-course{font-size:clamp(36px,6.4vw,68px);line-height:1.02;font-weight:900;margin:12px 0 6px;letter-spacing:-.015em}
+.big-course{font-size:clamp(36px,6.4vw,56px);line-height:1.15;font-weight:900;margin:12px 0 6px}
 .big-kind{font-size:20px;font-weight:700;color:var(--mut)}
 .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:20px}
-.when .t{font-size:clamp(44px,8vw,84px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.when .t{font-size:clamp(44px,8vw,80px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
 .when .d{font-size:20px;font-weight:700}
 .count{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
 .count div{min-width:64px}
 .count .cl{flex-basis:100%;min-width:0;font-weight:700;color:var(--mut);font-size:15px;margin-bottom:-10px}
-.count b{display:block;font-size:34px;font-weight:900;line-height:1}
+.count b{display:block;font-size:36px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .count span{font-size:13px;color:var(--mut)}
 .hero-side{padding:24px 26px 28px}
 @media(max-width:760px){.hero-side{border-top:1px solid var(--line)}}
@@ -122,10 +127,11 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .tiles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .tiles a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;transition:border-color .15s,background-color .15s}
 @media(hover:hover){.tiles a:hover{border-color:var(--ink);background:var(--soft)}}
-.tiles .ic{grid-row:span 2;font-size:24px;width:46px;height:46px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--soft)}
+.tiles .ic{grid-row:span 2;color:var(--ink);width:46px;height:46px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--soft)}
 .tiles b{font-size:17px}
-.tiles span.d{font-size:14px;color:var(--mut);line-height:1.35}
-@media(max-width:560px){.tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles a{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px}.tiles .ic{grid-row:auto;font-size:20px;width:40px;height:40px}}
+.tiles .ico{width:22px;height:22px}
+.tiles span.d{font-size:13px;color:var(--mut);line-height:1.35}
+@media(max-width:560px){.tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles a{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px}.tiles .ic{grid-row:auto;width:40px;height:40px}}
 .soon{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .soon li:last-child{border-bottom:0}
 .soon ul{list-style:none;margin:0;padding:0}
@@ -143,20 +149,20 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
     </div>
     <div class="home-upd" id="homeUpd"></div>
     <div class="soon">
-      <div class="panel"><h3>📝 מבחנים ומטלות קרובים</h3><ul id="soonExams"></ul></div>
-      <div class="panel"><h3>🎉 חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
-      <div class="panel"><h3>🏁 קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
+      <div class="panel"><h3>מבחנים ומטלות קרובים</h3><ul id="soonExams"></ul></div>
+      <div class="panel"><h3>חופשות וימים מיוחדים</h3><ul id="soonHol"></ul></div>
+      <div class="panel"><h3>קורסים שמסתיימים בקרוב</h3><ul id="soonEnd"></ul></div>
     </div>
     <section class="tiles" aria-labelledby="h-tiles">
       <h3 id="h-tiles">מה יש באתר</h3>
       <ul>
-        <li><a href="#updates"><span class="ic" aria-hidden="true">📣</span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
-        <li><a href="#week"><span class="ic" aria-hidden="true">📅</span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
-        <li><a href="#schedule"><span class="ic" aria-hidden="true">🗓️</span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
-        <li><a href="#courses"><span class="ic" aria-hidden="true">📚</span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
-        <li><a href="#exams"><span class="ic" aria-hidden="true">📝</span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
-        <li><a href="#summaries"><span class="ic" aria-hidden="true">📄</span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
-        <li><a href="#contacts"><span class="ic" aria-hidden="true">☎️</span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
+        <li><a href="#updates"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-updates"/></svg></span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
+        <li><a href="#week"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-week"/></svg></span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
+        <li><a href="#schedule"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-schedule"/></svg></span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
+        <li><a href="#courses"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-courses"/></svg></span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
+        <li><a href="#exams"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-exams"/></svg></span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
+        <li><a href="#summaries"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-summaries"/></svg></span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
+        <li><a href="#contacts"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-contacts"/></svg></span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
       </ul>
     </section>
   </div>
@@ -170,13 +176,13 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .home-upd .hd a{font-weight:700;color:var(--red-ink);font-size:15px}
 .upd{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.upd{grid-template-columns:minmax(0,1fr);gap:4px}}
-.upd .dd b{display:block;font-size:20px;font-weight:900;line-height:1.1}
-.upd .s{font-size:18px;font-weight:800;line-height:1.3}
-.upd .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:14px;color:var(--mut)}
+.upd .dd b{display:block;font-size:20px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.upd .s{font-size:17px;font-weight:800;line-height:1.3}
+.upd .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:13px;color:var(--mut)}
 .upd .body{white-space:pre-line;overflow-wrap:anywhere;margin-top:8px;font-size:15px}
 .upd summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--red-ink);font-size:15px}
 .upd.new .s::before{content:"חדש";font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:1px 8px;border-radius:999px;margin-inline-end:8px;vertical-align:3px}
-.feedstate{font-size:14px;color:var(--mut);margin:-8px 0 12px}
+.feedstate{font-size:13px;color:var(--mut);margin:-8px 0 12px}
 </style>
 <section class="view" id="v-updates" aria-labelledby="h-updates">
   <div class="wrap">
@@ -194,19 +200,19 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <!-- ===== השבוע ===== -->
 <style>
 .weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
-.btn{min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.btn:hover{border-color:var(--red-ink);color:var(--red-ink)}
+.btn{min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+@media(hover:hover){.btn:hover{border-color:var(--red-ink);color:var(--red-ink)}}
 .btn.ghost{border-color:var(--line)}
-.weekbar .range{font-size:22px;font-weight:800;margin-inline:6px}
+.weekbar .range{font-size:20px;font-weight:800;margin-inline:6px}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.day.today{border:2px solid var(--red)}
+.day.today{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red),0 1px 2px var(--sh)}
 .day .slot:last-child{border-bottom:0}
 .day header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
-.day header b{font-size:22px;font-weight:900}
+.day header b{font-size:20px;font-weight:800}
 .slot{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:12px;padding:12px 0;padding-inline-start:10px;border-inline-start:4px solid var(--c,transparent);margin-block:4px;border-bottom:1px solid var(--line)}
-.slot .num{font-weight:800;font-size:15px;padding-top:2px}
+.slot .num{font-weight:700;font-size:15px;padding-top:2px}
 .slot .c{font-weight:800;font-size:17px;line-height:1.3}
-.slot .k{font-size:14px;color:var(--mut)}
+.slot .k{font-size:15px;color:var(--mut)}
 .slot.past,.slot.past .k{color:var(--mut)}
 .slot.now .num{color:var(--red-ink)}
 .holi{padding:16px;border-radius:var(--r-sm);background:var(--soft);font-weight:800}
@@ -229,14 +235,14 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
-select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--card);border-radius:var(--r-sm)}
-select:focus,input:focus{border-color:var(--ink)}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:var(--r-sm)}
+select:focus,input:focus{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .tog{display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:44px;font-size:15px!important;color:var(--ink)!important}
 .tog input{width:20px;height:20px;accent-color:var(--red)}
 .period{display:block;width:fit-content;margin:32px 0 8px;font-size:20px;font-weight:800;padding-bottom:4px;border-bottom:3px solid var(--red)}
 .drow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.drow{grid-template-columns:minmax(0,1fr);gap:6px}}
-.drow .dd b{font-size:20px;font-weight:900;display:block;line-height:1.1}
+.drow .dd b{font-size:20px;font-weight:700;display:block;line-height:1.15;font-variant-numeric:tabular-nums}
 .drow.past,.drow.past .lbl{color:var(--mut)}
 .drow.today .dd b{color:var(--red-ink)}
 .drow ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -244,7 +250,7 @@ select:focus,input:focus{border-color:var(--ink)}
 .drow li .num{font-weight:700;color:var(--mut)}
 .drow li .c{font-weight:700}
 .drow li > span:last-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
-.count-line{color:var(--mut);font-size:14px;margin:-8px 0 8px}
+.count-line{color:var(--mut);font-size:13px;margin:-8px 0 8px}
 </style>
 <section class="view" id="v-schedule" aria-labelledby="h-schedule">
   <div class="wrap">
@@ -267,7 +273,7 @@ select:focus,input:focus{border-color:var(--ink)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .card h3::before,.sgroup h3::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--line));margin-inline-end:8px;vertical-align:2px}
 .card.over{background:var(--bg)}
-.card h3{font-size:22px;line-height:1.2;margin-bottom:6px}
+.card h3{font-size:20px;line-height:1.2;margin-bottom:6px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .bar{height:8px;background:var(--line);margin:4px 0;border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--red)}
@@ -275,17 +281,18 @@ select:focus,input:focus{border-color:var(--ink)}
 .facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
 .card details{margin-top:8px}
 .card summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--red-ink)}
-.card details ol{margin:0;padding-inline-start:22px;font-size:14px;columns:2;column-gap:20px}
+.card details ol{margin:0;padding-inline-start:22px;font-size:13px;columns:2;column-gap:20px}
 .card details li.past{color:var(--mut)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.links a{font-weight:700;font-size:14px}
+.links a{font-weight:700;font-size:15px}
 .missing{color:var(--mut);font-weight:400;font-style:normal}
 .gpick{background:var(--soft);border-radius:var(--r-sm);padding:10px 12px;margin:10px 0 4px}
 .gpick .lbl{display:block;margin-bottom:6px}
 .gpick .opts{display:flex;flex-wrap:wrap;gap:6px}
-.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
+.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
 .gpick input{accent-color:var(--red);margin:0}
-.gpick label:has(input:checked){border-color:var(--ink)}
+.gpick label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+@media(hover:hover){.gpick label:hover{border-color:var(--mut)}}
 </style>
 <section class="view" id="v-courses" aria-labelledby="h-courses">
   <div class="wrap">
@@ -301,8 +308,8 @@ select:focus,input:focus{border-color:var(--ink)}
 .ex .c{display:flex;align-items:baseline}
 .ex{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 @media(max-width:560px){.ex{grid-template-columns:5.6em minmax(0,1fr)}.ex .left{grid-column:2}}
-.ex .date b{display:block;font-size:30px;font-weight:900;line-height:1}
-.ex .c{font-size:18px;font-weight:800}
+.ex .date b{display:block;font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.ex .c{font-size:17px;font-weight:800}
 .ex.past{color:var(--mut)}
 .ex.urgent .date b{color:var(--red-ink)}
 </style>
@@ -324,7 +331,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .sgroup .file:last-child{border-bottom:0}
 .sgroup header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sgroup header h3{margin:0}
-.sgroup header a{font-size:14px;font-weight:700;color:var(--red-ink)}
+.sgroup header a{font-size:13px;font-weight:700;color:var(--red-ink)}
 .file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .file a{font-weight:700;overflow-wrap:anywhere}
 .file .lbl{white-space:nowrap}
@@ -349,13 +356,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <!-- ===== מרצים וקשר ===== -->
 <style>
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.person b{font-size:19px;display:block}
-.person .r{color:var(--mut);font-size:14px;margin-bottom:8px}
+.person b{font-size:17px;display:block}
+.person .r{color:var(--mut);font-size:15px;margin-bottom:8px}
 .person p{margin:2px 0}
-.copy{border:1.5px solid currentColor;border-radius:999px;background:none;padding:0 10px;margin-inline-start:4px;cursor:pointer;font-size:13px;color:var(--red-ink);font-weight:700;min-height:32px}
+.copy{border:1px solid currentColor;border-radius:999px;background:none;padding:0 10px;margin-inline-start:4px;cursor:pointer;font-size:13px;color:var(--red-ink);font-weight:700;min-height:32px}
 .linklist{list-style:none;padding:0;margin:0;display:grid;gap:0}
 .linklist a{display:flex;min-height:48px;align-items:center;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
-.linklist a:hover{color:var(--red-ink)}
+@media(hover:hover){.linklist a:hover{color:var(--red-ink)}}
 </style>
 <section class="view" id="v-contacts" aria-labelledby="h-contacts">
   <div class="wrap">
@@ -669,11 +676,14 @@ function route(){
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
   document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   if (v === 'updates') markSeen();
+  const w = $('nav'), a = w.querySelector('a[aria-current=page]');
+  if (a && w.scrollWidth > w.clientWidth) { const r = a.getBoundingClientRect(), wr = w.getBoundingClientRect();
+    w.scrollBy({ left: (r.left + r.width / 2) - (wr.left + wr.width / 2), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 }
 function focusView(){ const h = document.querySelector('#v-' + curView + ' h2'); if (h) { h.tabIndex = -1; h.focus(); } }
 function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); }
 const themeBtn = $('themeBtn');
-const setTheme = t => { if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; themeBtn.textContent = t === 'dark' ? '☀️ מצב בהיר' : '🌙 מצב כהה'; themeBtn.setAttribute('aria-pressed', t === 'dark'); };
+const setTheme = t => { if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; themeBtn.innerHTML = t === 'dark' ? '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>מצב בהיר' : '<svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>מצב כהה'; themeBtn.setAttribute('aria-pressed', t === 'dark'); };
 setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('nz-theme', t); setTheme(t); };
 addEventListener('hashchange', () => { route(); focusView(); });
