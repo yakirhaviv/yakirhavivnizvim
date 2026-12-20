@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#f6f4fb,#13111c);--card:light-dark(#fff,#1d1a29);--ink:light-dark(#1c1a2b,#f1eff8);--mut:light-dark(#5e5a70,#a9a5ba);--line:light-dark(#e5e1ef,#302c40);--soft:light-dark(#f1eef8,#262236);--red:#e4002b;--red-ink:light-dark(#c10024,#ff5c77);--grad:linear-gradient(115deg,#d6002a 0%,#c3126a 55%,#7a2bc4 100%)}
+:root{color-scheme:light;--bg:light-dark(#f5f5f3,#121214);--card:light-dark(#fff,#1c1c1f);--ink:light-dark(#18181b,#f2f2f0);--mut:light-dark(#5c5c63,#a3a3ab);--line:light-dark(#e4e4e0,#2e2e33);--soft:light-dark(#efefec,#25252a);--red:#e4002b;--red-ink:light-dark(#c10024,#ff5c77);--head:#141416;--r:12px;--r-sm:8px}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--r-sm);font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 h2:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -32,14 +32,14 @@ h2:focus{outline:none}
 <p class="sr" id="live" aria-live="polite"></p>
 
 <style>
-body>header{background:var(--grad);color:#fff}
+body>header{background:var(--head);color:#fff;border-bottom:4px solid var(--red)}
 body>header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-top:22px;padding-bottom:20px}
 body>header h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
 body>header p{margin:6px 0 0;color:#fff;opacity:.9;font-size:15px}
 body>header .src{font-size:13px;color:#fff;opacity:.9;text-align:end;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 12px}
 .theme{min-height:40px;padding:0 14px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
 .theme:hover{background:rgba(255,255,255,.26)}
-nav{border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgb(40 20 80 / .06);position:relative;z-index:5}
+nav{border-bottom:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgb(0 0 0 / .06);position:relative;z-index:5}
 @media(min-width:900px){nav{position:sticky;top:0}}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;position:relative;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;text-decoration:none;font-weight:700;color:var(--mut);border-bottom:4px solid transparent}
@@ -79,10 +79,10 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;font-weight:9
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--red));margin-inline-end:7px;vertical-align:1px;flex:none}
 .tag.cc{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
 .intro{margin:0 0 22px;max-width:62ch;color:var(--mut);font-size:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .lbl{font-size:14px;color:var(--mut);font-weight:500}
-.empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);background:var(--soft)}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--mut);background:var(--soft)}
 .empty b{color:var(--ink)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;border:1.5px solid currentColor;line-height:1.5}
 .tag.red{color:var(--red-ink)}
@@ -91,12 +91,12 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 
 <!-- ===== הבא בתור ===== -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgb(40 20 80 / .07)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 24px rgb(0 0 0 / .06)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 .hero-main{padding:24px 26px 28px;background:color-mix(in srgb,var(--c,var(--red)) 11%,var(--card));border-top:6px solid var(--c,var(--red))}
 @media(min-width:761px){.hero-main{border-inline-end:1px solid var(--line)}}
 .status{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--red-ink)}
-.status i{width:12px;height:12px;background:var(--red);display:inline-block}
+.status i{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
 .status.live i{animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
 .big-course{font-size:clamp(36px,6.4vw,68px);line-height:1.02;font-weight:900;margin:12px 0 6px;letter-spacing:-.015em}
@@ -120,9 +120,9 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .day-list .num{font-weight:700;font-size:15px}
 .tiles{margin-top:40px}
 .tiles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.tiles a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;padding:14px 16px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:2px solid color-mix(in srgb,var(--c) 28%,var(--line));border-radius:16px;text-decoration:none;transition:transform .15s}
-.tiles a:hover{border-color:var(--c);transform:translateY(-2px)}
-.tiles .ic{grid-row:span 2;font-size:24px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.tiles a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;transition:border-color .15s,background-color .15s}
+@media(hover:hover){.tiles a:hover{border-color:var(--ink);background:var(--soft)}}
+.tiles .ic{grid-row:span 2;font-size:24px;width:46px;height:46px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--soft)}
 .tiles b{font-size:17px}
 .tiles span.d{font-size:14px;color:var(--mut);line-height:1.35}
 @media(max-width:560px){.tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles a{grid-template-columns:minmax(0,1fr);align-content:start;padding:12px}.tiles .ic{grid-row:auto;font-size:20px;width:40px;height:40px}}
@@ -150,13 +150,13 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
     <section class="tiles" aria-labelledby="h-tiles">
       <h3 id="h-tiles">מה יש באתר</h3>
       <ul>
-        <li><a href="#updates" style="--c:#e4002b"><span class="ic" aria-hidden="true">📣</span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
-        <li><a href="#week" style="--c:#2f6fed"><span class="ic" aria-hidden="true">📅</span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
-        <li><a href="#schedule" style="--c:#0e9f6e"><span class="ic" aria-hidden="true">🗓️</span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
-        <li><a href="#courses" style="--c:#8b5cf6"><span class="ic" aria-hidden="true">📚</span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
-        <li><a href="#exams" style="--c:#f59e0b"><span class="ic" aria-hidden="true">📝</span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
-        <li><a href="#summaries" style="--c:#06b6d4"><span class="ic" aria-hidden="true">📄</span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
-        <li><a href="#contacts" style="--c:#ec4899"><span class="ic" aria-hidden="true">☎️</span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
+        <li><a href="#updates"><span class="ic" aria-hidden="true">📣</span><b>עדכונים</b><span class="d">הודעות מהמזכירות והמרצים</span></a></li>
+        <li><a href="#week"><span class="ic" aria-hidden="true">📅</span><b>השבוע</b><span class="d">המפגשים של השבוע לפי ימים</span></a></li>
+        <li><a href="#schedule"><span class="ic" aria-hidden="true">🗓️</span><b>לוח מלא</b><span class="d">כל מפגשי השנה, עם סינון</span></a></li>
+        <li><a href="#courses"><span class="ic" aria-hidden="true">📚</span><b>קורסים</b><span class="d">מרצה, ציון, קבוצה וקישורים</span></a></li>
+        <li><a href="#exams"><span class="ic" aria-hidden="true">📝</span><b>מבחנים ומטלות</b><span class="d">מועדים והגשות לפי תאריך</span></a></li>
+        <li><a href="#summaries"><span class="ic" aria-hidden="true">📄</span><b>סיכומים</b><span class="d">סיכומים מהסטודנטים, לפי קורס</span></a></li>
+        <li><a href="#contacts"><span class="ic" aria-hidden="true">☎️</span><b>מרצים וקשר</b><span class="d">מיילים, טלפונים וקישורים</span></a></li>
       </ul>
     </section>
   </div>
@@ -175,7 +175,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .upd .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:14px;color:var(--mut)}
 .upd .body{white-space:pre-line;overflow-wrap:anywhere;margin-top:8px;font-size:15px}
 .upd summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--red-ink);font-size:15px}
-.upd.new .s::before{content:"חדש";font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:1px 7px;margin-inline-end:8px;vertical-align:3px}
+.upd.new .s::before{content:"חדש";font-size:12px;font-weight:800;background:var(--red);color:#fff;padding:1px 8px;border-radius:999px;margin-inline-end:8px;vertical-align:3px}
 .feedstate{font-size:14px;color:var(--mut);margin:-8px 0 12px}
 </style>
 <section class="view" id="v-updates" aria-labelledby="h-updates">
@@ -194,7 +194,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <!-- ===== השבוע ===== -->
 <style>
 .weekbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.btn{min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
 .btn:hover{border-color:var(--red-ink);color:var(--red-ink)}
 .btn.ghost{border-color:var(--line)}
 .weekbar .range{font-size:22px;font-weight:800;margin-inline:6px}
@@ -209,7 +209,7 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 .slot .k{font-size:14px;color:var(--mut)}
 .slot.past,.slot.past .k{color:var(--mut)}
 .slot.now .num{color:var(--red-ink)}
-.holi{padding:16px;border-radius:10px;background:var(--soft);font-weight:800;border-inline-start:6px solid var(--red)}
+.holi{padding:16px;border-radius:var(--r-sm);background:var(--soft);font-weight:800}
 </style>
 <section class="view" id="v-week" aria-labelledby="h-week">
   <div class="wrap">
@@ -229,11 +229,11 @@ h3{font-size:19px;margin:0 0 10px;font-weight:800}
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}
 .filters label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
-select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--card);border-radius:10px}
+select,input[type=search]{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);background:var(--card);border-radius:var(--r-sm)}
 select:focus,input:focus{border-color:var(--ink)}
 .tog{display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:44px;font-size:15px!important;color:var(--ink)!important}
 .tog input{width:20px;height:20px;accent-color:var(--red)}
-.period{display:inline-block;margin:30px 0 8px;font-size:20px;font-weight:800;background:var(--grad);color:#fff;padding:5px 18px;border-radius:999px}
+.period{display:block;width:fit-content;margin:32px 0 8px;font-size:20px;font-weight:800;padding-bottom:4px;border-bottom:3px solid var(--red)}
 .drow{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 @media(max-width:560px){.drow{grid-template-columns:minmax(0,1fr);gap:6px}}
 .drow .dd b{font-size:20px;font-weight:900;display:block;line-height:1.1}
@@ -262,10 +262,10 @@ select:focus,input:focus{border-color:var(--ink)}
 
 <!-- ===== קורסים ===== -->
 <style>
-.groupbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:28px;border-inline-start:6px solid var(--red)}
+.groupbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:28px}
 .groupbox .g{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{border-top:6px solid var(--c,var(--line))}
+.card h3::before,.sgroup h3::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--line));margin-inline-end:8px;vertical-align:2px}
 .card.over{background:var(--bg)}
 .card h3{font-size:22px;line-height:1.2;margin-bottom:6px}
 .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -280,10 +280,10 @@ select:focus,input:focus{border-color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .links a{font-weight:700;font-size:14px}
 .missing{color:var(--mut);font-weight:400;font-style:normal}
-.gpick{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0 4px;border-inline-start:4px solid var(--red)}
+.gpick{background:var(--soft);border-radius:var(--r-sm);padding:10px 12px;margin:10px 0 4px}
 .gpick .lbl{display:block;margin-bottom:6px}
 .gpick .opts{display:flex;flex-wrap:wrap;gap:6px}
-.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
+.gpick label{display:inline-flex;min-width:0;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--r-sm);border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
 .gpick input{accent-color:var(--red);margin:0}
 .gpick label:has(input:checked){border-color:var(--ink)}
 </style>
@@ -320,7 +320,7 @@ select:focus,input:focus{border-color:var(--ink)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.red:hover{filter:brightness(.9);color:#fff}
-.sgroup{margin-bottom:16px;border-top:6px solid var(--c,var(--line))}
+.sgroup{margin-bottom:16px}
 .sgroup .file:last-child{border-bottom:0}
 .sgroup header{border:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sgroup header h3{margin:0}
@@ -328,7 +328,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .file a{font-weight:700;overflow-wrap:anywhere}
 .file .lbl{white-space:nowrap}
-.file .fdesc{display:block;font-size:13px;color:var(--muted,inherit);opacity:.8;margin-top:2px}
+.file .fdesc{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
 </style>
 <section class="view" id="v-summaries" aria-labelledby="h-summaries">
   <div class="wrap">
@@ -348,7 +348,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 <!-- ===== מרצים וקשר ===== -->
 <style>
-.person{border-top:6px solid var(--c,var(--line))}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .person b{font-size:19px;display:block}
 .person .r{color:var(--mut);font-size:14px;margin-bottom:8px}
@@ -399,7 +398,8 @@ const courseBy = Object.fromEntries(COURSES.map(c => [c.name, c]));
 const groupOf = name => { const c = courseBy[name]; if (!c || !c.groups || !c.groups.length) return null; return c.groups.find(g => g.id === myGroups[name]) || null; };
 const visible = s => !s.group || !myGroups[s.course] || myGroups[s.course] === s.group;
 
-const PAL = ['#2f6fed','#e4002b','#0e9f6e','#8b5cf6','#f59e0b','#ec4899','#06b6d4','#f97316','#14b8a6','#6366f1','#84cc16','#d946ef','#0ea5e9','#b45309'];
+// גוונים עמומים בבהירות דומה, שעובדים גם על רקע בהיר וגם על כהה. בלי אדום, שהוא צבע המותג וסימון "דחוף".
+const PAL = ['#3d6fb6','#2e8b6e','#7a5bb5','#c07a1f','#b8507a','#2a8a99','#6b7f2a','#a2583a','#5363a8','#8a6a4a','#4a8c3f','#94508f','#5f6b7a','#a08a1c'];
 const cIdx = new Map(); [...COURSES.map(c => c.name), ...S.sessions.map(s => s.course)].forEach(n => { if (!cIdx.has(n)) cIdx.set(n, cIdx.size); });
 const cc = n => PAL[(cIdx.get(n) ?? 0) % PAL.length];
 const cv = n => `style="--c:${cc(n)}"`;
@@ -559,7 +559,7 @@ function renderContacts(){
   const ppl = [...byName.values()].map(e => person(e.l, e.roles.join(' · ')));
   CONTACTS.forEach(c => ppl.push(`<b>${esc(c.name)}</b><div class="r">${esc(c.role)}</div>${c.phone ? `<p class="num" style="text-align:right">${esc(c.phone)}${c.phone2 ? ' / ' + esc(c.phone2) : ''} <button class="copy" data-copy="${esc(c.phone)}">העתקה</button></p>` : ''}${c.url ? `<p><a href="${esc(c.url)}" target="_blank" rel="noopener">טופס יצירת קשר ↗</a></p>` : ''}`));
   const missing = COURSES.filter(c => !c.lecturer && !(c.groups || []).some(g => g.lecturer)).length;
-  $('people').innerHTML = ppl.map((p, i) => `<div class="person panel" style="--c:${PAL[i % PAL.length]}">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
+  $('people').innerHTML = ppl.map((p, i) => `<div class="person panel">${p}</div>`).join('') + (missing ? `<div class="person"><div class="empty">פרטי המרצים של ${missing} קורסים עדיין לא הוזנו.</div></div>` : '');
   $('links').innerHTML = LINKS.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join('');
 }
 document.addEventListener('click', async e => {
