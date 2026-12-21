@@ -7,7 +7,8 @@
 - אתר סטטי בעמוד אחד: `site/index.html` מכיל את כל ה-HTML, ה-CSS וה-JS. אין פריימוורק, אין build, אין תלויות npm.
 - חייב לעבוד גם בפתיחה ישירה מהדיסק (`file://`), לכן הנתונים נטענים כ-`<script src="data/*.js">` שמגדירים `window.*` ולא דרך `fetch`.
 - עברית, `dir="rtl"`. מספרים ושעות עטופים ב-`.num` (`direction:ltr; unicode-bidi:isolate`). מעדיפים מאפייני CSS לוגיים (`inline-start/end`, `text-align:end`).
-- צבעים דרך משתני CSS עם `light-dark()` (מצב בהיר/כהה); אדום מותג `--red`. גופן Heebo מ-Google Fonts.
+- צבעים דרך משתני CSS עם `light-dark()` (מצב בהיר/כהה); צבע מוביל `--primary` (אולטרמרין), אדום `--signal` רק ל"דחוף" ו"עכשיו". גופנים מ-Google Fonts: Karantina לכותרות ולמספרים, IBM Plex Sans Hebrew לטקסט.
+- האינפוגרפיה של שנת הלימודים (`yearChart`) נבנית ב-SVG מנתוני לוח הזמנים. ניווט: סרגל צד במחשב, סרגל תחתון עם "עוד" בטלפון.
 - נתונים שמוזרקים ל-`innerHTML` חייבים לעבור דרך `esc()`.
 - בחירות משתמש (קבוצות וכו') נשמרות ב-`localStorage` דרך `store`.
 
