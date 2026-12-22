@@ -18,6 +18,8 @@ const CONFIG = {
   SUMMARIES_FOLDER_ID: '1TIV3R3KDM0QxaQUjo9fQ-df7w7beS5Cn',
   // כמה דקות לשמור את התשובה בזיכרון לפני שקוראים שוב את Gmail ו-Drive
   CACHE_MINUTES: 10,
+  // הודעות שהנושא או תחילת הטקסט שלהן מכילים אחת מהמילים האלה לא יוצגו באתר, גם אם יש להן את התווית
+  BLOCK_WORDS: ['שכר לימוד', 'שכר הלימוד', 'צילום ת"ז', 'תעודת זהות', 'פניה מספר', 'פנייה מספר', 'אישור למועד מיוחד', 'הצעת עבודה', 'ציון', 'ציונים', 'חשבון בנק'],
 };
 
 function doGet(e) {
@@ -50,18 +52,42 @@ function readUpdates_() {
   threads.forEach(t => {
     t.getMessages().forEach(m => {
       if (m.isInTrash()) return;
+      const text = bodyText_(m);
+      const subject = m.getSubject() || '(ללא נושא)';
+      if (isBlocked_(subject + '\n' + text)) return;
       out.push({
         id: m.getId(),
         date: m.getDate().toISOString(),
         from: senderName_(m.getFrom()),
-        subject: m.getSubject() || '(ללא נושא)',
-        text: cleanBody_(m.getPlainBody()),
+        subject: subject,
+        text: cleanBody_(text),
         files: m.getAttachments({ includeInlineImages: false }).length,
       });
     });
   });
   out.sort((a, b) => b.date.localeCompare(a.date));
   return out.slice(0, CONFIG.MAX_UPDATES);
+}
+
+function isBlocked_(s) {
+  return CONFIG.BLOCK_WORDS.some(w => s.indexOf(w) !== -1);
+}
+
+// טקסט ההודעה. אם יש רק HTML (כמו במיילים של האוניברסיטה) מחלצים ממנו טקסט
+function bodyText_(m) {
+  const plain = String(m.getPlainBody() || '').trim();
+  if (plain && !/has only HTML Content/i.test(plain)) return plain;
+  return htmlToText_(m.getBody());
+}
+
+function htmlToText_(html) {
+  let s = String(html || '');
+  s = s.replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, ' ');
+  s = s.replace(/<br\s*\/?>|<\/(p|div|tr|li|h[1-6])>/gi, '\n');
+  s = s.replace(/<[^>]+>/g, ' ');
+  s = s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+       .replace(/&#(\d+);/g, (x, n) => String.fromCharCode(+n));
+  return s.split('\n').map(l => l.replace(/[ \t\u00a0]+/g, ' ').trim()).filter(Boolean).join('\n');
 }
 
 // מציג רק את שם השולח, בלי כתובת המייל
