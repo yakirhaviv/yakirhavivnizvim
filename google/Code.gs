@@ -16,6 +16,8 @@ const CONFIG = {
   MAX_TEXT: 1200,
   // מזהה תיקיית הסיכומים ב-Drive (החלק שאחרי folders/ בכתובת התיקייה)
   SUMMARIES_FOLDER_ID: '1TIV3R3KDM0QxaQUjo9fQ-df7w7beS5Cn',
+  // דרייב המקור של הסיכומים (של מי שאוסף אותם). נקרא ישירות, כך שכל שינוי בו מופיע באתר בלי להעתיק
+  SOURCE_FOLDER_ID: '1td858iKPnjUjvq4Mas9IdKbELAWkRlvq',
   // כמה דקות לשמור את התשובה בזיכרון לפני שקוראים שוב את Gmail ו-Drive
   CACHE_MINUTES: 10,
   // הודעות שהנושא או תחילת הטקסט שלהן מכילים אחת מהמילים האלה לא יוצגו באתר, גם אם יש להן את התווית
@@ -112,23 +114,68 @@ function cleanBody_(body) {
   return s.length > CONFIG.MAX_TEXT ? s.slice(0, CONFIG.MAX_TEXT).trim() + '…' : s;
 }
 
+// שמות נוספים שבהם קורס עשוי להופיע בשם קובץ או תיקייה
+const COURSE_ALIASES = {
+  "מבוא לפסיכולוגיה": ["מבוא לפסיכו"],
+  "תאוריות בקרימינולוגיה": ["מבוא לקרימינולוגיה", "תיאוריות בקרימינולוגיה", "תאוריות קרימינולוגיות", "תיאוריות קרימינולוגיות"],
+  "הפרעות קשב וריכוז": ["הפרעות קשב", "ADHD"],
+  "פרופילאות פלילית": ["פרופילאות", "פרופיילינג"],
+  "סיפורי המקרא ומה שקרה": ["סיפורי המקרא", "מקרא ומה שקרה"],
+  "סטטיסטיקה א'": ["סטטיסטיקה"],
+  "בינה מלאכותית ואוריינות אקדמית": ["בינה מלאכותית", "אוריינות אקדמית"],
+};
+
+// מזהים קורס לפי שם הקובץ, ואם אין - לפי התיקייה הקרובה ביותר מעליו
+function courseFor_(fileName, path) {
+  const norm = s => String(s).toLowerCase().replace(/['"׳״`\-_.,()]/g, ' ').replace(/\s+/g, ' ').trim();
+  // שמות ארוכים קודם, כדי ש"סטטיסטיקה ב" לא ייתפס בטעות כשם קצר יותר
+  const keys = [];
+  COURSE_NAMES.forEach(c => [c].concat(COURSE_ALIASES[c] || []).forEach(k => keys.push({ course: c, key: norm(k) })));
+  keys.sort((a, b) => b.key.length - a.key.length);
+  const names = [fileName].concat(path.slice().reverse());
+  for (let i = 0; i < names.length; i++) {
+    const t = norm(names[i]);
+    const k = keys.find(k => t.indexOf(k.key) !== -1);
+    if (k) return k.course;
+  }
+  return '';
+}
+
 function readSummaries_() {
-  if (!CONFIG.SUMMARIES_FOLDER_ID) return [];
-  const root = DriveApp.getFolderById(CONFIG.SUMMARIES_FOLDER_ID);
   const out = [];
-  const add = (folder, course) => {
-    const files = folder.getFiles();
-    while (files.hasNext() && out.length < 400) {
-      const f = files.next();
-      out.push({ course: course, name: f.getName(), url: f.getUrl(), date: f.getLastUpdated().toISOString(), type: f.getMimeType(), desc: (f.getDescription() || '').slice(0, 300) });
-    }
+  const seen = {};
+  const add = (f, course) => {
+    const key = course + '|' + f.getName();
+    if (seen[key] || out.length >= 400) return;
+    seen[key] = true;
+    out.push({ course: course, name: f.getName(), url: f.getUrl(), date: f.getLastUpdated().toISOString(), type: f.getMimeType(), desc: (f.getDescription() || '').slice(0, 300) });
   };
-  add(root, '');
-  const subs = root.getFolders();
-  while (subs.hasNext()) {
-    const sub = subs.next();
-    out.push({ course: sub.getName(), folder: true, url: sub.getUrl() });
-    add(sub, sub.getName());
+
+  // קודם דרייב המקור: כשקובץ קיים גם בתיקיית האתר (העתק ישן), מוצג המקור
+  const walk = (folder, path) => {
+    const files = folder.getFiles();
+    while (files.hasNext()) { const f = files.next(); add(f, courseFor_(f.getName(), path)); }
+    const subs = folder.getFolders();
+    while (subs.hasNext()) { const s = subs.next(); walk(s, path.concat(s.getName())); }
+  };
+  if (CONFIG.SOURCE_FOLDER_ID) {
+    // אם אין יותר גישה למקור, ממשיכים להציג את תיקיית האתר
+    try { walk(DriveApp.getFolderById(CONFIG.SOURCE_FOLDER_ID), []); } catch (err) { console.error(err); }
+  }
+
+  if (CONFIG.SUMMARIES_FOLDER_ID) {
+    const root = DriveApp.getFolderById(CONFIG.SUMMARIES_FOLDER_ID);
+    const addAll = (folder, course) => {
+      const files = folder.getFiles();
+      while (files.hasNext()) add(files.next(), course);
+    };
+    addAll(root, '');
+    const subs = root.getFolders();
+    while (subs.hasNext()) {
+      const sub = subs.next();
+      out.push({ course: sub.getName(), folder: true, url: sub.getUrl() });
+      addAll(sub, sub.getName());
+    }
   }
   out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   return out;
@@ -153,81 +200,6 @@ function createCourseFolders() {
   });
   CacheService.getScriptCache().remove('feed');
   console.log('נוצרו ' + made + ' תיקיות, ' + (COURSE_NAMES.length - made) + ' כבר היו קיימות');
-}
-
-// ------------------------------------------------------------
-//  ייבוא סיכומים מתיקיית Drive אחרת לתיקיית הסיכומים של האתר
-//  previewImport: רק מציג ביומן לאיזה קורס כל קובץ ישויך (לא מעתיק)
-//  importSummaries: מעתיק. קובץ שכבר קיים ביעד באותו שם מדולג, אז אפשר להריץ שוב בבטחה
-//  (למשל אם ההרצה נעצרה בגלל מגבלת הזמן של Google).
-//  קובץ שלא זוהה לו קורס מועתק לתיקייה הראשית.
-// ------------------------------------------------------------
-const IMPORT_SOURCE_ID = '1td858iKPnjUjvq4Mas9IdKbELAWkRlvq';
-// שמות נוספים שבהם קורס עשוי להופיע בשם קובץ או תיקייה
-const COURSE_ALIASES = {
-  "מבוא לפסיכולוגיה": ["מבוא לפסיכו"],
-  "תאוריות בקרימינולוגיה": ["מבוא לקרימינולוגיה", "תיאוריות בקרימינולוגיה", "תאוריות קרימינולוגיות", "תיאוריות קרימינולוגיות"],
-  "הפרעות קשב וריכוז": ["הפרעות קשב", "ADHD"],
-  "פרופילאות פלילית": ["פרופילאות", "פרופיילינג"],
-  "סיפורי המקרא ומה שקרה": ["סיפורי המקרא", "מקרא ומה שקרה"],
-  "סטטיסטיקה א'": ["סטטיסטיקה"],
-  "בינה מלאכותית ואוריינות אקדמית": ["בינה מלאכותית", "אוריינות אקדמית"],
-};
-
-function previewImport() { importSummaries_(true); }
-function importSummaries() { importSummaries_(false); }
-
-function importSummaries_(dryRun) {
-  const started = Date.now();
-  const norm = s => String(s).toLowerCase().replace(/['"׳״`\-_.,()]/g, ' ').replace(/\s+/g, ' ').trim();
-  // שמות ארוכים קודם, כדי ש"סטטיסטיקה ב" לא ייתפס בטעות כשם קצר יותר
-  const keys = [];
-  COURSE_NAMES.forEach(c => [c].concat(COURSE_ALIASES[c] || []).forEach(k => keys.push({ course: c, key: norm(k) })));
-  keys.sort((a, b) => b.key.length - a.key.length);
-  const match = text => { const t = norm(text); const k = keys.find(k => t.indexOf(k.key) !== -1); return k ? k.course : ''; };
-  // מזהים לפי שם הקובץ, ואם אין - לפי התיקייה הקרובה ביותר מעליו
-  const courseFor = (fileName, path) => {
-    const own = match(fileName);
-    if (own) return own;
-    for (let i = path.length - 1; i >= 0; i--) { const c = match(path[i]); if (c) return c; }
-    return '';
-  };
-
-  const root = DriveApp.getFolderById(CONFIG.SUMMARIES_FOLDER_ID);
-  const targets = {};
-  const target = course => {
-    if (!course) return root;
-    if (!targets[course]) {
-      const it = root.getFoldersByName(course);
-      targets[course] = it.hasNext() ? it.next() : (dryRun ? root : root.createFolder(course));
-    }
-    return targets[course];
-  };
-  const stats = { copied: 0, skipped: 0, unmatched: 0 };
-  let stopped = false;
-
-  const walk = (folder, path) => {
-    const files = folder.getFiles();
-    while (files.hasNext()) {
-      if (Date.now() - started > 5 * 60 * 1000) { stopped = true; return; }
-      const f = files.next();
-      const course = courseFor(f.getName(), path);
-      if (!course) stats.unmatched++;
-      const where = (path.length ? path.join(' / ') + ' / ' : '') + f.getName();
-      if (dryRun) { console.log((course || '(ללא קורס - תיקייה ראשית)') + '  ←  ' + where); continue; }
-      const dest = target(course);
-      if (dest.getFilesByName(f.getName()).hasNext()) { stats.skipped++; continue; }
-      f.makeCopy(f.getName(), dest);
-      stats.copied++;
-    }
-    const subs = folder.getFolders();
-    while (subs.hasNext() && !stopped) { const s = subs.next(); walk(s, path.concat(s.getName())); }
-  };
-  walk(DriveApp.getFolderById(IMPORT_SOURCE_ID), []);
-
-  if (!dryRun) CacheService.getScriptCache().remove('feed');
-  console.log((dryRun ? 'תצוגה מקדימה. ' : 'הועתקו ' + stats.copied + ', דולגו (כבר קיימים) ' + stats.skipped + '. ') +
-    'בלי קורס מזוהה: ' + stats.unmatched + (stopped ? '. נעצר בגלל מגבלת זמן - הריצו שוב כדי להמשיך.' : ''));
 }
 
 // מנקה את הזיכרון: אפשר להריץ אחרי שינוי, כדי שהאתר יתעדכן מיד
