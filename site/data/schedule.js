@@ -1,7 +1,7 @@
 // נוצר אוטומטית ע"י scripts/parse_schedule.py - לא לערוך ידנית
 window.SCHEDULE = {
  "source": "https://mzb.biu.ac.il/node/5754",
- "sourceUpdated": "2026-10-15",
+ "sourceUpdated": "2026-12-22",
  "sessions": [
   {
    "date": "2026-10-14",
@@ -824,8 +824,8 @@ window.SCHEDULE = {
    "day": "רביעי",
    "start": "20:00",
    "end": "21:30",
-   "course": "הפרעות קשב וריכוז",
-   "kind": null,
+   "course": "תאוריות בקרימינולוגיה",
+   "kind": "תרגיל",
    "meeting": null,
    "last": false,
    "period": "סמסטר א'"
@@ -1682,8 +1682,8 @@ window.SCHEDULE = {
    "day": "רביעי",
    "start": "20:00",
    "end": "21:30",
-   "course": "תאוריות בקרימינולוגיה",
-   "kind": "תרגיל",
+   "course": "הפרעות קשב וריכוז",
+   "kind": null,
    "meeting": null,
    "last": false,
    "period": "סמסטר ב'"

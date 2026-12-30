@@ -115,7 +115,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({
         "source": "https://mzb.biu.ac.il/node/5754",
-        "sourceUpdated": "2026-10-15",
+        "sourceUpdated": "2026-12-22",
         "sessions": sessions, "holidays": holidays,
     }, ensure_ascii=False, indent=1)
     OUT.write_text(payload, encoding="utf-8")
