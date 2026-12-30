@@ -222,7 +222,9 @@ details[open]>summary::before{content:"−"}
 .card details ol{margin:0;padding-inline-start:22px;font-size:13px;columns:2;column-gap:20px}
 .card details li.past{color:var(--mut)}
 .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
-.links a{font-weight:600;font-size:15px;color:var(--primary)}
+.links a,.go a{font-weight:600;font-size:15px;color:var(--primary)}
+.links a,.go a{display:inline-flex;align-items:center;min-height:32px}
+.file a{display:inline-block;padding-block:4px}
 .missing{color:var(--mut);font-weight:400;font-style:normal}
 .gpick{background:var(--ground);border-radius:var(--r);padding:10px 12px;margin:0 0 14px}
 .gpick .lbl{display:block;margin-bottom:6px}
@@ -240,10 +242,38 @@ details[open]>summary::before{content:"−"}
 .ex .line::after{content:"";position:absolute;top:24px;inset-inline-start:4px;width:14px;height:14px;transform:rotate(45deg);background:var(--c)}
 .ex .c{font-weight:600}
 .ex .left{text-align:end}
-.ex .days-n{display:block;font-family:var(--disp);font-size:56px;line-height:.9}
+/* מספרים בגופן הטקסט: ב-Karantina קשה להבדיל בין 8 ל-0 */
+.ex .date b{text-align:end;font-family:inherit;font-size:24px;font-weight:700;line-height:1.3}
+.ex .days-n{display:block;font-size:38px;font-weight:700;line-height:1.1}
 .ex.urgent .days-n,.ex.urgent .date b{color:var(--signal)}
-.ex.past{opacity:.55}
-@media(max-width:560px){.ex{grid-template-columns:4.2em 22px minmax(0,1fr)}.ex .left{grid-column:3;text-align:start;padding-top:0}.ex .days-n{display:inline;font-size:30px;margin-inline-end:6px}}
+.ex.past,.ex.past .date b{color:var(--mut)}
+.ex .go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px}
+@media(max-width:560px){.ex{grid-template-columns:4.2em 22px minmax(0,1fr)}.ex .date{grid-area:1/1}.ex .line{grid-area:1/2/span 2}.ex .left{grid-column:3;display:flex;align-items:baseline;gap:6px;padding-top:0}.ex .days-n{font-size:24px}}
+.old-ex{margin-top:20px}
+
+/* ===== exam preparation page ===== */
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary)}
+.prep-when{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 20px;font-size:18px;font-weight:600}
+.prep-when .n{font-size:38px;font-weight:700;line-height:1.1}
+.prep-when.urgent .n{color:var(--signal)}
+.prep{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}
+.prep-side{display:grid;gap:28px}
+.prep-side .facts{margin:0}
+@media(max-width:1099px){.prep{grid-template-columns:minmax(0,1fr)}.prep-side{display:contents}.prep-side>:first-child{order:-1}}
+.prep h3{font-size:30px;margin-bottom:8px}
+.tips{margin:0;padding-inline-start:20px}
+.tips li+li{margin-top:8px}
+.meter{height:10px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 10px}
+.meter i{display:block;height:100%;background:var(--c)}
+.unit{margin-top:24px}
+.unit h4{margin:0;font-size:17px;font-weight:700}
+.unit .note{margin:4px 0 0;font-size:14px;color:var(--mut);max-width:62ch}
+.topic{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.topic input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--primary);cursor:pointer}
+.topic b{display:block;font-weight:600;line-height:1.4}
+.topic .lbl{display:block}
+.topic:has(input:checked) b{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+@media(hover:hover){.topic:hover b{color:var(--primary)}}
 
 /* ===== summaries and contacts ===== */
 .sumbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
@@ -359,8 +389,14 @@ details[open]>summary::before{content:"−"}
 
 <section class="view" id="v-exams" aria-labelledby="h-exams">
   <h2 id="h-exams">מבחנים, בחנים ומטלות</h2>
-  <p class="intro">לפי סדר התאריכים. מה שקורה בשבוע הקרוב מסומן באדום.</p>
+  <p class="intro">לפי סדר התאריכים. מה שקורה בשבוע הקרוב מסומן באדום. מהמבחנים שכבר יש להם חומרים אפשר להגיע לעמוד הכנה.</p>
   <div id="examList"></div>
+</section>
+
+<section class="view" id="v-prep" aria-labelledby="h-prep">
+  <a class="back" href="#exams">לכל המבחנים</a>
+  <h2 id="h-prep"></h2>
+  <div id="prepBody"></div>
 </section>
 
 <section class="view" id="v-summaries" aria-labelledby="h-summaries">
@@ -391,11 +427,12 @@ details[open]>summary::before{content:"−"}
 
 <script src="data/schedule.js"></script>
 <script src="data/courses.js"></script>
+<script src="data/study.js"></script>
 <script src="data/config.js"></script>
 <script>
 {
 const S = window.SCHEDULE || {sessions:[],holidays:[]};
-const COURSES = window.COURSES || [], EXAMS = window.ASSESSMENTS || [], CONTACTS = window.CONTACTS || [], LINKS = window.LINKS || [];
+const COURSES = window.COURSES || [], EXAMS = window.ASSESSMENTS || [], CONTACTS = window.CONTACTS || [], LINKS = window.LINKS || [], STUDY = window.STUDY || [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -483,7 +520,7 @@ function renderToday(date, nxt) {
 function renderHorizon() {
   const SPAN = 56, today = key(new Date()), within = d => d >= today && daysTo(d) <= SPAN;
   const ev = [
-    ...myExams().filter(e => within(e.date)).map(e => ({date: e.date, html: `<b>${esc(e.type)}</b> ${esc(e.course)}`, exam: true})),
+    ...myExams().filter(e => within(e.date)).map(e => ({date: e.date, html: prepOf(e) ? `<a href="#prep-${esc(prepOf(e).id)}"><b>${esc(e.type)}</b> ${esc(e.course)}</a>` : `<b>${esc(e.type)}</b> ${esc(e.course)}`, exam: true})),
     ...S.holidays.filter(h => within(h.date)).map(h => ({date: h.date, html: `${esc(h.name)}${h.classes ? ' <span class="lbl">(יש לימודים)</span>' : ''}`})),
   ].sort((a,b) => a.date.localeCompare(b.date));
   const at = n => (n / SPAN * 100).toFixed(2);
@@ -613,6 +650,7 @@ function renderCourses(){
         <dt>מפגש אחרון</dt><dd class="num ar">${full(ss[ss.length-1].date)}</dd>
         ${ex.length ? `<dt>הערכה</dt><dd>${ex.map(e => `${esc(e.type)} <span class="num">${short(e.date)}</span>`).join(', ')}</dd>` : ''}
       </dl>
+      ${ex.filter(prepOf).filter(e => daysTo(e.date) >= 0).map(e => `<div class="links"><a href="#prep-${esc(prepOf(e).id)}">הכנה למבחן</a></div>`).join('')}
       ${courseSummaryLink(c.name)}
       ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}
       <details><summary>כל ${ss.length} המפגשים</summary><ol>${ss.map(s => `<li class="${s.to <= now ? 'past' : ''}"><span class="num">${full(s.date)}</span>${s.kind ? ' ' + esc(s.kind) : ''}</li>`).join('')}</ol></details>
@@ -628,12 +666,90 @@ document.addEventListener('change', e => {
 function renderExams(){
   const list = myExams();
   if (!list.length) { $('examList').innerHTML = `<div class="empty"><b>עדיין לא הוזנו מבחנים ומטלות.</b><br>ברגע שמועדי הבחינות, הבחנים ותאריכי ההגשה יפורסמו (בסילבוסים, בלמידה או מהמזכירות), הם יופיעו כאן לפי סדר התאריכים, עם סימון למה שקרוב.</div>`; return; }
-  $('examList').innerHTML = list.map(e => { const n = daysTo(e.date); return `<div class="ex ${n < 0 ? 'past' : n <= 7 ? 'urgent' : ''}" ${cv(e.course)}>
+  const row = e => { const n = daysTo(e.date), p = n >= 0 && prepOf(e), pr = p && studyDone(p); return `<div class="ex ${n < 0 ? 'past' : n <= 7 ? 'urgent' : ''}" ${cv(e.course)}>
     <div class="date"><b class="num">${short(e.date)}</b><span class="lbl">${dayName(e.date)}</span></div>
     <div class="line" aria-hidden="true"></div>
-    <div><div class="c">${esc(e.course)} <span class="tag ${e.type === 'מבחן' ? 'fill' : ''}">${esc(e.type)}</span></div><div>${[esc(e.title || ''), e.time ? `<span class="num">${esc(e.time)}</span>` : '', esc(e.place || '')].filter(Boolean).join(', ')}</div>${e.note ? `<div class="lbl">${esc(e.note)}</div>` : ''}</div>
-    <div class="left">${n > 1 ? `<span class="days-n num">${n}</span><span class="lbl">ימים</span>` : `<span class="lbl">${inDays(n)}</span>`}</div></div>`; }).join('');
+    <div><div class="c">${esc(e.course)} <span class="tag ${e.type === 'מבחן' ? 'fill' : ''}">${esc(e.type)}</span></div><div>${[esc(e.title || ''), e.time ? `<span class="num">${esc(e.time)}</span>` : '', esc(e.place || '')].filter(Boolean).join(', ')}</div>${e.note ? `<div class="lbl">${esc(e.note)}</div>` : ''}${p ? `<div class="go"><a href="#prep-${esc(p.id)}" aria-label="עמוד ההכנה למבחן ב${esc(e.course)}">לעמוד ההכנה</a><span class="lbl">למדתי ${pr.done} מתוך ${pr.all} נושאים</span></div>` : ''}</div>
+    <div class="left">${n > 1 ? `<span class="days-n num">${n}</span><span class="lbl">ימים</span>` : `<span class="lbl">${inDays(n)}</span>`}</div></div>`; };
+  const past = list.filter(e => daysTo(e.date) < 0), next = list.filter(e => daysTo(e.date) >= 0);
+  $('examList').innerHTML = (next.map(row).join('') || '<div class="empty">אין מבחנים או מטלות קרובים.</div>') + (past.length ? `<details class="old-ex"><summary>מה שכבר עבר (${past.length})</summary>${past.map(row).join('')}</details>` : '');
 }
+
+// --- exam preparation ---
+let learned = store.get('nz-study') || {};
+const topicsOf = p => p.units.flatMap(u => u.topics);
+function studyDone(p){ const t = topicsOf(p); return {done: t.filter(x => learned[x.id]).length, all: t.length}; }
+function prepOf(e){ return e.type === 'מבחן' ? STUDY.find(p => p.course === e.course) : undefined; }
+// ימים בלי שיעורים, אחרי from ולפני to (שניהם לא כלולים)
+function freeDays(from, to){
+  const busy = new Set(mine().map(s => s.date)), d = pd(from); let n = 0;
+  for (d.setDate(d.getDate() + 1); key(d) < to; d.setDate(d.getDate() + 1)) if (!busy.has(key(d))) n++;
+  return n;
+}
+const daysTxt = n => n === 1 ? 'יום אחד' : `<span class="num">${n}</span> ימים`;
+function paceText(p, ex){
+  const left = daysTo(ex.date), {done, all} = studyDone(p), open = all - done, today = key(new Date());
+  if (left < 0) return 'המבחן כבר עבר.';
+  if (!open) return 'סימנת את כל הנושאים. עכשיו זמן לחזרה ולתרגול.';
+  if (left === 0) return 'המבחן היום. בהצלחה!';
+  const free = freeDays(today, ex.date);
+  // הימים הפנויים משותפים לכל המבחנים, ולכן סופרים גם את הנושאים של המבחנים שלפני
+  const before = myExams().filter(e => e.type === 'מבחן' && e.date >= today && e.date < ex.date), prev = before[before.length - 1];
+  const load = open + before.map(prepOf).filter(Boolean).reduce((sum, x) => { const d = studyDone(x); return sum + d.all - d.done; }, 0);
+  const head = free ? `נשארו ${daysTxt(free)} בלי שיעורים עד המבחן, כולל שבתות.` : 'לא נשארו ימים בלי שיעורים עד המבחן.';
+  const perDay = Math.ceil(load / free);
+  const rate = !free ? '' : ` ${load > open ? `יחד עם המבחנים שלפניו נשארו לך <span class="num">${load}</span> נושאים` : open === 1 ? 'נשאר לך נושא אחד' : `נשארו לך <span class="num">${open}</span> נושאים`}, כלומר ${perDay === 1 ? 'עד נושא אחד' : `בערך <span class="num">${perDay}</span> נושאים`} בכל יום כזה.`;
+  const gap = prev ? freeDays(prev.date, ex.date) : 0;
+  return head + rate + (prev ? ` אחרי המבחן הקודם (${esc(prev.course)}, <span class="num">${short(prev.date)}</span>) יישארו ${gap ? 'רק ' + daysTxt(gap) + ' כאלה' : '0 ימים כאלה'}, אז כדאי להתחיל לפניו.` : '');
+}
+let curPrep = '';
+const prepNow = () => STUDY.find(p => p.id === curPrep);
+const prepExam = p => myExams().find(e => e.type === 'מבחן' && e.course === p.course);
+function renderPrepProgress(){
+  const p = prepNow(), ex = p && prepExam(p); if (!ex) return;
+  const {done, all} = studyDone(p);
+  $('prepCount').innerHTML = `למדתי <span class="num">${done}</span> מתוך <span class="num">${all}</span>`;
+  $('prepMeter').style.width = `${done / all * 100}%`;
+  $('prepPace').innerHTML = paceText(p, ex);
+}
+function renderPrepFiles(){
+  const p = prepNow(), box = $('prepFiles'); if (!p || !box || box.querySelector('.player')) return;
+  const list = files().filter(f => f.course === p.course), c = courseBy[p.course] || {};
+  box.innerHTML = (list.map(fileRow).join('') || `<p class="lbl">${feedState === 'loading' ? 'טוען סיכומים…' : 'עדיין אין סיכומים לקורס הזה.'}</p>`)
+    + (Number(c.lemida) ? `<div class="links"><a href="${LEMIDA}/course/view.php?id=${Number(c.lemida)}" target="_blank" rel="noopener">הקורס בלמדה ↗</a></div>` : '');
+}
+function renderPrep(){
+  const p = prepNow(), ex = p && prepExam(p); if (!ex) return;
+  const n = daysTo(ex.date), other = myExams().filter(e => e.course === p.course && e !== ex && daysTo(e.date) >= 0);
+  $('h-prep').textContent = p.course;
+  const facts = [...p.facts, ['שעה', ex.time || 'טרם פורסמה'], ['מקום', ex.place || 'טרם פורסם']];
+  const practice = `<div><h3>תרגול</h3>${p.practice.length ? `<ul class="tips">${p.practice.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="lbl" style="margin:0">לא מצאנו תרגול מוכן לקורס הזה. מצאתם? שתפו בתיקיית הסיכומים.</p>'}</div>`;
+  $('prepBody').innerHTML = `
+    <p class="prep-when ${n >= 0 && n <= 7 ? 'urgent' : ''}"><span>מבחן ב${dayName(ex.date)}, <span class="num">${full(ex.date)}</span></span>${n > 1 ? `<span>בעוד <span class="n num">${n}</span> ימים</span>` : `<span>${inDays(n)}</span>`}</p>
+    <div class="prep" ${cv(p.course)}>
+      <div class="prep-main">
+        <h3>מה ללמוד</h3>
+        <div id="prepCount" aria-live="polite"></div>
+        <div class="meter" aria-hidden="true"><i id="prepMeter"></i></div>
+        <p id="prepPace" style="margin:0;max-width:62ch"></p>
+        ${p.units.map(u => `<section class="unit"><h4>${esc(u.title)}</h4>${u.note ? `<p class="note">${esc(u.note)}</p>` : ''}${u.topics.map(t => `<label class="topic"><input type="checkbox" data-topic="${esc(t.id)}" ${learned[t.id] ? 'checked' : ''}><span><b>${esc(t.t)}</b><span class="lbl">${esc(t.d)}</span></span></label>`).join('')}</section>`).join('')}
+        <p class="lbl">הסימונים נשמרים רק במכשיר הזה. רשימת הנושאים נאספה מהסילבוס, מהמצגות ומסיכומי הכיתה, והמרצה קובע מה נכנס למבחן.</p>
+      </div>
+      <aside class="prep-side" aria-label="פרטי המבחן וחומרים">
+        <div><h3>על המבחן</h3><dl class="facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+        ${other.length ? `<div><h3>עוד בקורס הזה</h3><ul class="tips">${other.map(e => `<li>${esc(e.type)}: ${esc(e.title || '')}, <span class="num">${short(e.date)}</span></li>`).join('')}</ul></div>` : ''}
+        <div><h3>כדאי לדעת</h3><ul class="tips">${p.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <div><h3>סיכומים וחומרים</h3><div id="prepFiles"></div></div>
+        ${practice}
+      </aside>
+    </div>`;
+  renderPrepProgress(); renderPrepFiles();
+}
+document.addEventListener('change', e => {
+  const t = e.target.closest('input[data-topic]'); if (!t) return;
+  if (t.checked) learned[t.dataset.topic] = 1; else delete learned[t.dataset.topic];
+  store.set('nz-study', learned); renderPrepProgress(); renderExams();
+});
 
 // --- contacts ---
 function renderContacts(){
@@ -729,6 +845,10 @@ function fileType(f){
 }
 function isPodcast(f){ return /^פודקאסט/.test(String(f.name)) || /^audio\//.test(String(f.type || '')); }
 function previewUrl(u){ const m = String(u).match(/\/file\/d\/([\w-]+)/) || String(u).match(/[?&]id=([\w-]+)/); return m ? `https://drive.google.com/file/d/${m[1]}/preview` : ''; }
+function fileRow(f){
+  const t = fileType(f), pod = isPodcast(f), pv = pod ? previewUrl(f.url) : '', dm = t.base.match(/^(\d{4}-\d{2}-\d{2})[\s_–-]+(.+)$/), title = dm ? dm[2] : t.base;
+  return `<div class="file"><span>${pv ? `<button type="button" class="pbtn" data-play="${esc(pv)}" aria-expanded="false" aria-label="השמעת הפודקאסט" title="השמעת הפודקאסט"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>` : ''}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(title)}</a>${pod ? ' <span class="tag">פודקאסט</span>' : t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}${f.desc ? `<span class="fdesc">${esc(f.desc)}</span>` : ''}</span><span class="lbl num">${dm ? 'שיעור ' : ''}${full(dm ? dm[1] : isoKey(f.date))}</span></div>`;
+}
 function renderSummaries(){
   $('sumState').textContent = stateLine();
   const up = $('upBtn'), c = $('sCourse').value, fl = folders();
@@ -740,14 +860,14 @@ function renderSummaries(){
   const by = {}; all.forEach(f => (by[f.course || 'כללי'] ||= []).push(f));
   const order = [...COURSES.map(x => x.name), 'כללי', ...Object.keys(by)].filter((n, i, a) => by[n] && a.indexOf(n) === i);
   $('sumList').innerHTML = order.map(n => `<section class="sgroup" ${cv(n)}><header><h3>${esc(n)}</h3><span class="lbl">${by[n].length === 1 ? 'קובץ אחד' : `<span class="num">${by[n].length}</span> קבצים`}${fl[n] ? ` <a href="${esc(fl[n])}" target="_blank" rel="noopener">לתיקייה ↗</a>` : ''}</span></header>
-    ${by[n].map(f => { const t = fileType(f), pod = isPodcast(f), pv = pod ? previewUrl(f.url) : '', dm = t.base.match(/^(\d{4}-\d{2}-\d{2})[\s_–-]+(.+)$/), title = dm ? dm[2] : t.base; return `<div class="file"><span>${pv ? `<button type="button" class="pbtn" data-play="${esc(pv)}" aria-expanded="false" aria-label="השמעת הפודקאסט" title="השמעת הפודקאסט"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>` : ''}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(title)}</a>${pod ? ' <span class="tag">פודקאסט</span>' : t.label ? ` <span class="tag">${esc(t.label)}</span>` : ''}${f.desc ? `<span class="fdesc">${esc(f.desc)}</span>` : ''}</span><span class="lbl num">${dm ? 'שיעור ' : ''}${full(dm ? dm[1] : isoKey(f.date))}</span></div>`; }).join('')}</section>`).join('')
+    ${by[n].map(fileRow).join('')}</section>`).join('')
     || `<div class="empty">${files().length ? 'אין קבצים שמתאימים לסינון.' : feedState === 'loading' ? 'טוען…' : '<b>עדיין אין סיכומים.</b><br>יש לכם סיכום מהוואטסאפ? לחצו על "העלאת סיכום" ושמרו אותו בתיקייה של הקורס.'}</div>`;
 }
 function fillCourseSelects(){
   const opts = COURSES.map(c => `<option>${esc(c.name)}</option>`).join('');
   $('uCourse').innerHTML += opts; $('sCourse').innerHTML += opts;
 }
-function renderFeed(){ initSeen(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); renderCourses(); if (curView === 'updates') markSeen(); }
+function renderFeed(){ initSeen(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); renderCourses(); renderPrepFiles(); if (curView === 'updates') markSeen(); }
 ['uCourse','uSearch'].forEach(id => $(id).addEventListener('input', renderUpdates));
 ['sCourse','sSearch'].forEach(id => $(id).addEventListener('input', renderSummaries));
 document.addEventListener('click', e => {
@@ -763,13 +883,15 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => { const a = e.target.closest('[data-sum]'); if (a) { $('sCourse').value = a.dataset.sum; renderSummaries(); } });
 
 // --- routing ---
-const VIEWS = ['next','updates','week','schedule','courses','exams','summaries','contacts'];
+const VIEWS = ['next','updates','week','schedule','courses','exams','summaries','contacts','prep'];
 let curView = '';
 function route(){
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'next';
-  curView = v;
+  const h = location.hash.slice(1), p = STUDY.find(x => h === 'prep-' + x.id && prepExam(x));
+  const v = p ? 'prep' : h.startsWith('prep') ? 'exams' : VIEWS.includes(h) ? h : 'next';
+  curView = v; curPrep = p ? p.id : '';
+  if (p) renderPrep();
   VIEWS.forEach(x => $('v-' + x).classList.toggle('on', x === v));
-  document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  document.querySelectorAll('#nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + (v === 'prep' ? 'exams' : v) ? 'page' : 'false'));
   if (v === 'updates') markSeen();
   setMore(false);
   $('moreBtn').dataset.current = !!$('moreMenu').querySelector('a[aria-current=page]');
@@ -780,7 +902,7 @@ $('moreBtn').onclick = () => setMore(!$('moreMenu').classList.contains('open'));
 document.addEventListener('click', e => { if (!e.target.closest('#moreBtn, #moreMenu')) setMore(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('moreMenu').classList.contains('open')) { setMore(false); $('moreBtn').focus(); } });
 function focusView(){ const h = document.querySelector('#v-' + curView + ' h2'); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } }
-function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderContacts(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); }
+function renderEverything(){ renderNext(); renderWeek(); renderAll(); renderCourses(); renderExams(); renderPrep(); renderContacts(); renderUpdates(); renderHomeUpdates(); renderBadge(); renderSummaries(); }
 const themeBtn = $('themeBtn');
 const setTheme = t => { if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; themeBtn.innerHTML = t === 'dark' ? '<svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg>מצב בהיר' : '<svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>מצב כהה'; themeBtn.setAttribute('aria-pressed', t === 'dark'); };
 setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');

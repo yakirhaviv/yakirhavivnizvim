@@ -16,6 +16,7 @@
 - `site/data/schedule.js` ו-`schedule.json` נוצרים אוטומטית. **לא לערוך ידנית.** עורכים את `sources/schedule_raw.txt` ומריצים:
   `python3 scripts/parse_schedule.py` (Python 3.9, ספרייה סטנדרטית בלבד).
 - `site/data/courses.js` נערך ידנית: `COURSES`, `ASSESSMENTS`, `CONTACTS`, `LINKS`. שם קורס (`name`) חייב להיות זהה לשם בלוח הזמנים.
+- `site/data/study.js` נערך ידנית: `STUDY`, ערך לכל עמוד הכנה למבחן (`#prep-<id>`). `course` זהה לשם הקורס; התאריך נלקח מ-`ASSESSMENTS`. לא לשנות `id` של נושא קיים (הסימונים נשמרים לפיו ב-`nz-study`). רק נושאים בניסוח שלנו, בלי להעתיק חומרים של מרצים.
 - מקור לוח הזמנים: https://mzb.biu.ac.il/node/5754
 - `site/data/config.js`: הגדרות (`SITE_CONFIG.feedUrl`, `summariesFolder`).
 
